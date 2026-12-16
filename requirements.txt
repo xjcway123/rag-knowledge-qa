@@ -1,0 +1,17 @@
+# 核心：向量化与检索
+fastembed==0.10.0        # 本地 ONNX 推理（bge-small-zh-v1.5 / bge-reranker-base），无需 GPU
+faiss-cpu==1.16.1        # 向量索引（缺失时代码自动退回 numpy 精确内积）
+numpy>=1.26
+jieba==0.42.1            # BM25 与关键词打分的中文分词
+
+# 文档解析
+pypdf==7.4.0
+
+# 生成（OpenAI 兼容协议，可对接 DeepSeek / GLM / OpenAI）
+openai>=1.40
+python-dotenv>=1.0
+
+# 服务与界面
+streamlit==1.68.0
+fastapi==0.168.1
+uvicorn[standard]>=0.30

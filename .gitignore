@@ -1,0 +1,21 @@
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- 本地索引与模型缓存（体积大、可重建，不入库）----
+storage/
+*.faiss
+*.npy
+
+# ---- 环境与日志 ----
+.env
+install.log
+*.log
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+.DS_Store
