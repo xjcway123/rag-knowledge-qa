@@ -3,19 +3,24 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Sequence
 
 from .schema import Answer, Citation, Retrieved
 from .text import split_sentences, tokenize
 
+# 问「多久/多少/上限」这类问题时，答案必然是一个数量，不含数字的句子要降权
+QUANTITY_RE = re.compile(r"多久|多少|几天|几个|几小时|几点|上限|阈值|比例|费率|时限|有效期|不少于|超过|达到")
+
 SYSTEM_PROMPT = (
-    "你是企业制度知识库问答助手，只依据给定的【资料】回答，遵守以下规则：\n"
+    "你是基金产品要素与合规知识库问答助手，服务对象是客服与投顾助理，只依据给定的【资料】回答：\n"
     "1. 不得使用资料以外的知识，不得推测、不得补全不存在的条款；\n"
     "2. 每个结论后面用 [编号] 标注来源，编号与资料条目一一对应；\n"
     "3. 资料不足以回答时，直接说明「资料中未提及」并指出还缺什么信息，不要编造；\n"
-    "4. 金额、天数、时限、编号、系统名必须与资料原文完全一致，不得换算或近似；\n"
-    "5. 若资料同时包含现行制度与已废止版本，以现行版本为准，并提示版本差异；\n"
-    "6. 先给结论，再给适用条件，总字数控制在 300 字以内。"
+    "4. 费率、比例、金额、期限、编号、系统名必须与资料原文完全一致，不得换算或近似；\n"
+    "5. 若资料同时包含现行标准与已废止版本，以现行版本为准，并提示版本差异；\n"
+    "6. 不提供投资建议、不预测涨跌、不承诺收益；遇到这类问题说明边界并引导转持牌投顾；\n"
+    "7. 先给结论，再给适用条件，总字数控制在 300 字以内。"
 )
 
 ABSTAIN = "资料中未提及相关内容，无法据此回答该问题。"
@@ -93,7 +98,11 @@ def _clean_body(text: str) -> str:
 
 
 def _units(body: str) -> list[str]:
-    """把正文切成「可独立作答的单元」：连续表格行合成一个单元，其余按句子切。"""
+    """把正文切成「可独立作答的单元」：连续表格行合成一个单元，其余按句子切。
+
+    另外把「…不得使用以下表述：」这类引言句与其后的列表项合并成一个单元，
+    否则抽取只会拿到引言，答案里一个具体条款都没有。
+    """
     lines = [ln for ln in body.splitlines() if ln.strip()]
     units: list[str] = []
     i = 0
@@ -107,63 +116,82 @@ def _units(body: str) -> list[str]:
                 i += 1
             units.append("\n".join(block))
             continue
+        # 引言句 + 紧随其后的列表项，合成一个单元
+        if line.rstrip().endswith(("：", ":")):
+            block = [line]
+            j = i + 1
+            while j < len(lines) and lines[j].lstrip().startswith(("-", "*", "1.", "2.", "3.", "4.")):
+                block.append(lines[j].strip())
+                j += 1
+            if len(block) > 1:
+                units.append("；".join(block))
+                i = j
+                continue
         units.extend(split_sentences(line))
         i += 1
     return [u for u in units if u.strip()]
 
 
 def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 4) -> str:
-    """无 LLM 时的抽取式回答：按关键词覆盖度选单元，仍带引用编号，保证可核验。"""
+    """无 LLM 时的抽取式回答：按「稀有词加权 + 数字命中」选单元，仍带引用编号，保证可核验。
+
+    纯「词命中个数」有两个真实坑：口语填充词（一般、怎么办）在所有片段里都有，
+    会把答案拽到不相干的句子上；问「多久/多少」时不含数字的句子基本不可能对。
+    所以按词在候选集里的出现频率降权，并对含数字的单元加权。
+    """
     if not contexts:
         return ABSTAIN
     q_tokens = set(tokenize(question))
     q_nums = {t for t in q_tokens if re.search(r"\d", t)}
-    picked: list[tuple[float, str, int]] = []
+    asks_quantity = bool(QUANTITY_RE.search(question))
+
+    units: list[tuple[int, str, set[str]]] = []
     for idx, item in enumerate(contexts, start=1):
-        body = _clean_body(item.chunk.text)
-        for unit in _units(body):
-            if len(unit.strip()) < 8:
+        for unit in _units(_clean_body(item.chunk.text)):
+            text = unit.strip()
+            if len(text) < 8:
                 continue
-            s_tokens = set(tokenize(unit))
-            hits = len(q_tokens & s_tokens)
-            if hits == 0:
-                continue
-            # 命中问题里的数字/编号优先级更高：制度问答的答案往往就是那个值
-            num_bonus = 0.6 * len(q_nums & s_tokens)
-            rank_bonus = 0.08 / idx
-            multi = 0.1 if unit.count("\n") else 0.0
-            picked.append((((hits + num_bonus) / (len(q_tokens) or 1)) + rank_bonus + multi, unit, idx))
+            units.append((idx, text, set(tokenize(text))))
+    if not units:
+        return ABSTAIN
+
+    df: Counter = Counter()
+    for _, _, tokens in units:
+        df.update(tokens)
+
+    def weight(token: str) -> float:
+        return 1.0 / (1.0 + 0.3 * df.get(token, 0))
+
+    qw = {t: weight(t) for t in q_tokens}
+    denom = sum(qw.values()) or 1.0
+
+    picked: list[tuple[float, str, int]] = []
+    for idx, text, tokens in units:
+        inter = q_tokens & tokens
+        if not inter:
+            continue
+        score = sum(qw[t] for t in inter) / denom
+        has_digit = bool(re.search(r"\d", text))
+        if asks_quantity:
+            # 问数量却不含数字的句子，几乎一定不是答案
+            score = score + 0.3 if has_digit else score * 0.6
+        score += 0.6 * len(q_nums & tokens)  # 命中问题里的编号/数值，优先级最高
+        score += 0.25 / idx  # 重排后的名次本身就是强信号：优先用最靠前的上下文
+        picked.append((score, text, idx))
     if not picked:
         return ABSTAIN
+
     picked.sort(key=lambda x: -x[0])
     lines: list[str] = []
-    seen: set[str] = set()
-    covered: set[str] = set()
+    selected: list[set[str]] = []
     for _, unit, idx in picked:
-        key = unit.strip().strip("。")
-        if key in seen:
+        toks = set(tokenize(unit))
+        # 只去「几乎重复」的单元：同一句话被切成两半、或两个 chunk 重叠段互相覆盖
+        if any(len(toks & s) / (len(toks | s) or 1) > 0.7 for s in selected):
             continue
-        # 优先选「能带来新信息」的单元：避免三条都在说同一件事，导致答案不完整
-        new_terms = (set(tokenize(unit)) & q_tokens) - covered
-        if lines and not new_terms:
-            continue
-        seen.add(key)
-        covered |= set(tokenize(unit)) & q_tokens
-        body = key.replace("\n", "；").replace("。；", "；").strip("；")
+        selected.append(toks)
+        body = unit.strip().strip("。").replace("\n", "；").replace("。；", "；").strip("；")
         lines.append(f"{body}（[{idx}]）")
-        if len(lines) >= limit:
-            break
-    return "；".join(lines) + "。"
-    if not picked:
-        return ABSTAIN
-    picked.sort(key=lambda x: -x[0])
-    lines: list[str] = []
-    seen: set[str] = set()
-    for _, sent, idx in picked:
-        if sent in seen:
-            continue
-        seen.add(sent)
-        lines.append(f"{sent.rstrip('。')}（[{idx}]）")
         if len(lines) >= limit:
             break
     return "；".join(lines) + "。"
@@ -175,12 +203,14 @@ def generate_answer(
     history: list[dict] | None,
     llm,
     debug: dict | None = None,
+    sel_query: str | None = None,
 ) -> Answer:
     if not contexts:
         return Answer(question=question, text=ABSTAIN, contexts=list(contexts), mode="extractive")
 
     if llm is None or not getattr(llm, "available", False):
-        text = _extractive(question, contexts)
+        # 选句用的是「补过书面术语的查询」：客户说「钱没到」，制度里写的是「赎回款到账」
+        text = _extractive(sel_query or question, contexts)
         return Answer(
             question=question,
             text=text,

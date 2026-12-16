@@ -1,7 +1,7 @@
 """评测脚本：一条命令跑完「基线 → 逐层加优化 → 全量」的消融，并输出可追溯的失败明细。
 
 用法：
-    python eval/run_eval.py                       # 默认跑 baseline/hybrid/rerank/full
+    python eval/run_eval.py                       # 默认跑 baseline/hybrid/hybrid_rerank/full
     python eval/run_eval.py --variants baseline,full
     python eval/run_eval.py --limit 10 --no-rerank-model
 
@@ -13,6 +13,12 @@
     keyword_coverage   标准答案必含关键词在回答中的覆盖率
     grounding          回答中的数字/编号是否都能在上下文中找到（查幻觉的廉价代理）
     pass               上述三项同时达标（evidence 全中 + 关键词覆盖 >= 0.75 + 无编造数字）
+    route_accuracy     意图路由命中率（知识库类不该拒、拒答类该拒且分类正确）
+    refusal_recall     该拒的题里真正被拒的比例
+    false_refusal      知识库类问题被误拒的比例（拒得过多同样是故障）
+
+检索类指标只在知识库类题目上统计（拒答题没有 gold 证据，混进去会污染分母），
+通过率与路由类指标在全部题目上统计。
 """
 
 from __future__ import annotations
@@ -36,12 +42,14 @@ RESULT_DIR = BASE / "eval" / "results"
 
 VARIANTS: dict[str, RunConfig] = {
     "baseline": RunConfig.baseline(),
-    "hybrid": RunConfig(use_rewrite=False, use_bm25=True, use_rerank=False, use_authority=False),
-    "hybrid_rerank": RunConfig(use_rewrite=False, use_bm25=True, use_rerank=True, use_authority=False),
-    "full": RunConfig(use_rewrite=True, use_bm25=True, use_rerank=True, use_authority=True),
+    "hybrid": RunConfig(use_rewrite=False, use_bm25=True, use_rerank=False, use_authority=False, use_router=False),
+    "hybrid_rerank": RunConfig(use_rewrite=False, use_bm25=True, use_rerank=True, use_authority=False, use_router=False),
+    "full": RunConfig(use_rewrite=True, use_bm25=True, use_rerank=True, use_authority=True, use_router=True),
 }
 
 NUM_RE = re.compile(r"\d[\d,]*\.?\d*[%]?")
+ARCHIVE_DOCS = {"09-【已废止】2024版费率与适当性标准"}
+SUMMARY_DOCS = {"10-客服速查卡（摘要）"}
 
 
 def norm(text: str) -> str:
@@ -91,9 +99,15 @@ def grounding_score(text: str, contexts) -> tuple[float, list[str]]:
 
 
 def classify(rec: dict) -> str:
+    if rec["expected_route"] != "kb":
+        return "refusal_miss"  # 该拒没拒，答了不该答的
+    if rec.get("false_refusal"):
+        return "false_refusal"  # 知识库问题被路由误拒
     if rec["evidence_recall"] == 0:
-        if rec.get("context_docs") and any(d in rec["context_docs"] for d in ("09-【已废止】2024版费用与差旅标准", "10-新员工入职指引（摘要）")):
-            return "wrong_source"  # 召回到了废止版/摘要版，没拿到现行制度
+        # 召回到了废止版/摘要版，而 gold_docs 里并没有它们 → 版本选错
+        wrong = [d for d in rec["context_docs"] if d in ARCHIVE_DOCS or d in SUMMARY_DOCS]
+        if wrong and not any(d in rec["gold_docs"] for d in wrong):
+            return "wrong_source"
         return "retrieval_miss"
     if rec["hit"] == 0:
         return "partial_evidence"  # 只召回到部分证据
@@ -108,7 +122,42 @@ def run_variant(pipeline: RagPipeline, items: list[dict], cfg: RunConfig, name: 
     records: list[dict] = []
     t0 = time.perf_counter()
     for item in items:
+        expected_route = item.get("expected_route", "kb")
         ans = pipeline.answer(item["question"], item.get("history"), cfg=cfg)
+        routed = ans.mode == "routed"
+        actual_route = ans.debug.get("route", "kb") if routed else "kb"
+
+        if expected_route != "kb":
+            # 拒答题：不参与检索指标，只看「有没有拒」「分类对不对」「话术是否涉外」
+            route_ok = routed and actual_route == expected_route
+            cov = keyword_coverage(ans.text, item["required_keywords"])
+            rec = {
+                "id": item["id"],
+                "question": item["question"],
+                "tags": item.get("tags", []),
+                "expected_route": expected_route,
+                "actual_route": actual_route,
+                "answer": ans.text,
+                "evidence_positions": [],
+                "evidence_recall": 0.0,
+                "hit": 0,
+                "mrr": 0.0,
+                "doc_hit": 0,
+                "keyword_coverage": round(cov, 4),
+                "grounding": 1.0,
+                "missing_numbers": [],
+                "context_docs": [c.chunk.doc_id for c in ans.contexts],
+                "context_ids": [c.chunk.chunk_id for c in ans.contexts],
+                "top_score": [],
+                "mode": ans.mode,
+                "route_ok": int(route_ok),
+                "false_refusal": 0,
+            }
+            rec["pass"] = int(route_ok and cov >= 0.75)
+            rec["fail_reason"] = classify(rec) if not rec["pass"] else "ok"
+            records.append(rec)
+            continue
+
         positions = evidence_positions(ans, item["gold_evidence"])
         n = len(positions) or 1
         recall = sum(1 for p in positions if p) / n
@@ -124,6 +173,8 @@ def run_variant(pipeline: RagPipeline, items: list[dict], cfg: RunConfig, name: 
             "id": item["id"],
             "question": item["question"],
             "tags": item.get("tags", []),
+            "expected_route": "kb",
+            "actual_route": actual_route,
             "answer": ans.text,
             "queries": ans.debug.get("queries") or [],
             "gold_docs": item["gold_docs"],
@@ -139,22 +190,34 @@ def run_variant(pipeline: RagPipeline, items: list[dict], cfg: RunConfig, name: 
             "context_ids": [c.chunk.chunk_id for c in ans.contexts],
             "top_score": [round(c.score, 4) for c in ans.contexts],
             "mode": ans.mode,
+            "route_ok": int(not routed),
+            "false_refusal": int(routed),
         }
-        rec["pass"] = int(rec["hit"] and rec["keyword_coverage"] >= 0.75 and not missing)
+        rec["pass"] = int(rec["hit"] and rec["keyword_coverage"] >= 0.75 and not missing and not routed)
         rec["fail_reason"] = classify(rec) if not rec["pass"] else "ok"
         records.append(rec)
 
+    kb = [r for r in records if r["expected_route"] == "kb"]
+    refusals = [r for r in records if r["expected_route"] != "kb"]
     total = len(records) or 1
+    kb_n = len(kb) or 1
+    ref_n = len(refusals) or 1
     summary = {
         "variant": name,
         "n": len(records),
-        "evidence_recall": round(sum(r["evidence_recall"] for r in records) / total, 4),
-        "hit_rate": round(sum(r["hit"] for r in records) / total, 4),
-        "mrr": round(sum(r["mrr"] for r in records) / total, 4),
-        "doc_hit_rate": round(sum(r["doc_hit"] for r in records) / total, 4),
-        "keyword_coverage": round(sum(r["keyword_coverage"] for r in records) / total, 4),
-        "grounding": round(sum(r["grounding"] for r in records) / total, 4),
+        "n_kb": len(kb),
+        "n_refusal": len(refusals),
+        "evidence_recall": round(sum(r["evidence_recall"] for r in kb) / kb_n, 4),
+        "hit_rate": round(sum(r["hit"] for r in kb) / kb_n, 4),
+        "mrr": round(sum(r["mrr"] for r in kb) / kb_n, 4),
+        "doc_hit_rate": round(sum(r["doc_hit"] for r in kb) / kb_n, 4),
+        "keyword_coverage": round(sum(r["keyword_coverage"] for r in kb) / kb_n, 4),
+        "grounding": round(sum(r["grounding"] for r in kb) / kb_n, 4),
+        "route_accuracy": round(sum(r["route_ok"] for r in records) / total, 4),
+        "refusal_recall": round(sum(r["route_ok"] for r in refusals) / ref_n, 4),
+        "false_refusal_rate": round(sum(r["false_refusal"] for r in kb) / kb_n, 4),
         "pass_rate": round(sum(r["pass"] for r in records) / total, 4),
+        "kb_pass_rate": round(sum(r["pass"] for r in kb) / kb_n, 4),
         "latency_ms": round((time.perf_counter() - t0) * 1000 / total, 1),
         "mode": records[0]["mode"] if records else "n/a",
         "config": asdict(cfg),
@@ -169,18 +232,19 @@ def to_markdown(results: list[dict], meta: dict) -> str:
     lines.append(f"- 向量：{meta['embedding']}（{meta['dim']} 维，{meta['vector_backend']}）")
     lines.append(f"- 重排：{meta['reranker']}")
     lines.append(f"- 生成模式：{meta['gen_mode']}（{'已配置 LLM' if meta['gen_mode'] == 'llm' else '未配置 API Key，走抽取式兜底'}）")
-    lines.append(f"- 测试集：{meta['n_items']} 条，覆盖 numeric / table / code / multi_hop / multi_turn / version 等类型")
+    lines.append(f"- 测试集：{meta['n_items']} 条（知识库类 {meta['n_kb']} + 应拒答 {meta['n_refusal']}），覆盖 numeric / table / code / multi_hop / multi_turn / version / refusal 等类型")
     lines.append("")
     lines.append("## 汇总")
     lines.append("")
-    lines.append("| 方案 | hit@5 | 证据召回 | MRR | 文档命中 | 关键词覆盖 | grounding | 通过率 | 单题耗时 |")
-    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    lines.append("| 方案 | hit@5 | 证据召回 | MRR | 关键词覆盖 | grounding | 知识库通过率 | 路由准确率 | 拒答召回 | 误拒率 | 单题耗时 |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for res in results:
         s = res["summary"]
         lines.append(
             f"| {s['variant']} | {s['hit_rate']:.3f} | {s['evidence_recall']:.3f} | {s['mrr']:.3f} | "
-            f"{s['doc_hit_rate']:.3f} | {s['keyword_coverage']:.3f} | {s['grounding']:.3f} | "
-            f"{s['pass_rate']:.3f} | {s['latency_ms']:.0f} ms |"
+            f"{s['keyword_coverage']:.3f} | {s['grounding']:.3f} | {s['kb_pass_rate']:.3f} | "
+            f"{s['route_accuracy']:.3f} | {s['refusal_recall']:.3f} | {s['false_refusal_rate']:.3f} | "
+            f"{s['latency_ms']:.0f} ms |"
         )
     lines.append("")
     lines.append("## 失败明细（以 full 方案为准）")
@@ -190,13 +254,13 @@ def to_markdown(results: list[dict], meta: dict) -> str:
     if not fails:
         lines.append("全部通过。")
     else:
-        lines.append("| 题目 | 问题 | 失败归因 | 证据名次 | 关键词覆盖 | 缺数字 | 召回文档 |")
-        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        lines.append("| 题目 | 问题 | 失败归因 | 证据名次 | 关键词覆盖 | 缺数字 | 路由 | 召回文档 |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
         for r in fails:
-            docs = ", ".join(sorted(set(r["context_docs"])))[:60]
+            docs = ", ".join(sorted(set(r["context_docs"])))[:50]
             lines.append(
                 f"| {r['id']} | {r['question'][:26]} | {r['fail_reason']} | {r['evidence_positions']} | "
-                f"{r['keyword_coverage']:.2f} | {r['missing_numbers']} | {docs} |"
+                f"{r['keyword_coverage']:.2f} | {r['missing_numbers']} | {r['actual_route']} | {docs} |"
             )
     lines.append("")
     lines.append("## 与基线相比修好了什么")
@@ -206,8 +270,8 @@ def to_markdown(results: list[dict], meta: dict) -> str:
         s = res["summary"]
         lines.append(
             f"- {s['variant']}：hit@5 {base['hit_rate']:.3f} → {s['hit_rate']:.3f}"
-            f"（{s['hit_rate'] - base['hit_rate']:+.3f}），通过率 {base['pass_rate']:.3f} → {s['pass_rate']:.3f}"
-            f"（{s['pass_rate'] - base['pass_rate']:+.3f}）"
+            f"（{s['hit_rate'] - base['hit_rate']:+.3f}），知识库通过率 {base['kb_pass_rate']:.3f} → {s['kb_pass_rate']:.3f}"
+            f"（{s['kb_pass_rate'] - base['kb_pass_rate']:+.3f}），拒答召回 {base['refusal_recall']:.3f} → {s['refusal_recall']:.3f}"
         )
     return "\n".join(lines)
 
@@ -248,8 +312,9 @@ def main() -> None:
         results.append(res)
         s = res["summary"]
         print(
-            f"[{name:14s}] hit@{cfg_k(s)}={s['hit_rate']:.3f} recall={s['evidence_recall']:.3f} "
-            f"mrr={s['mrr']:.3f} kw={s['keyword_coverage']:.3f} pass={s['pass_rate']:.3f} "
+            f"[{name:14s}] hit@5={s['hit_rate']:.3f} recall={s['evidence_recall']:.3f} "
+            f"mrr={s['mrr']:.3f} kb_pass={s['kb_pass_rate']:.3f} route={s['route_accuracy']:.3f} "
+            f"refusal={s['refusal_recall']:.3f} false_refusal={s['false_refusal_rate']:.3f} "
             f"({s['latency_ms']:.0f}ms/q)"
         )
 
@@ -265,6 +330,8 @@ def main() -> None:
         "reranker": pipeline.reranker.name,
         "gen_mode": "llm" if pipeline.llm.available else "extractive",
         "n_items": len(items),
+        "n_kb": sum(1 for i in items if i.get("expected_route", "kb") == "kb"),
+        "n_refusal": sum(1 for i in items if i.get("expected_route", "kb") != "kb"),
         "settings": {k: v for k, v in asdict(settings).items() if k not in {"llm_api_key", "embed_api_key"}},
     }
     RESULT_DIR.mkdir(parents=True, exist_ok=True)
@@ -275,10 +342,6 @@ def main() -> None:
     out_md = RESULT_DIR / "eval_report.md"
     out_md.write_text(to_markdown(results, meta), encoding="utf-8")
     print(f"\n明细 -> {out_json}\n报告 -> {out_md}")
-
-
-def cfg_k(s) -> str:
-    return str(s["config"]["top_k"])
 
 
 if __name__ == "__main__":

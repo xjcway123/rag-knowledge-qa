@@ -89,6 +89,9 @@ class Settings:
     rewrite_enabled: bool = True
     rewrite_num: int = 3
 
+    # 意图路由（投资建议 / 个人数据 / 域外问题在检索前拦截）
+    router_enabled: bool = True
+
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
@@ -117,6 +120,7 @@ class Settings:
             llm_max_tokens=_env_int("KBQA_LLM_MAX_TOKENS", 1024),
             rewrite_enabled=_env("KBQA_REWRITE", "1") not in {"0", "false", "False"},
             rewrite_num=_env_int("KBQA_REWRITE_NUM", 3),
+            router_enabled=_env("KBQA_ROUTER", "1") not in {"0", "false", "False"},
         )
 
 
@@ -129,16 +133,18 @@ class RunConfig:
     use_rerank: bool = True
     use_authority: bool = True
     use_multi_query: bool = True
+    use_router: bool = True
     recall_k: int = 16
     top_k: int = 5
 
     @classmethod
     def baseline(cls) -> "RunConfig":
-        """纯向量检索基线：不混合、不重排、不改写、不做权威度加权。"""
+        """纯向量检索基线：不混合、不重排、不改写、不做权威度加权、不路由。"""
         return cls(
             use_rewrite=False,
             use_bm25=False,
             use_rerank=False,
             use_authority=False,
             use_multi_query=False,
+            use_router=False,
         )

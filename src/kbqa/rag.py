@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -21,8 +22,14 @@ from .ingest.loader import corpus_fingerprint, load_documents
 from .ingest.splitter import split_documents
 from .llm import LLMClient
 from .rerank import BaseReranker, build_reranker
-from .rewrite import QueryRewriter, keyword_query
+from .rewrite import QueryRewriter, expand_query, keyword_query
+from .router import route_question
 from .schema import Answer, Chunk, Retrieved
+
+# 「以前是多少」「和现行有什么不同」这类问题必须以废止版为证据，不能一票否决
+VERSION_HINT_RE = re.compile(r"旧版|原来的|以前|之前|历史|改成|改为|调整前|2024|2025|有什么不同|有什么区别")
+# 只被单通道召回的片段降权：口语化提问下 BM25 的词面命中经常是幻觉式相关
+SINGLE_CHANNEL_PENALTY = 0.85
 
 
 class RagPipeline:
@@ -129,6 +136,10 @@ class RagPipeline:
         assert self.store is not None and self.bm25 is not None
 
         variant_queries = queries[:1] if not cfg.use_multi_query else queries
+        # 问题本身在问版本差异时，废止版是「正确答案」而不是噪声：此时不惩罚存档文档
+        version_hint = bool(
+            VERSION_HINT_RE.search(queries[0])
+        )
         vector_rankings: list[list[tuple[int, float]]] = []
         bm25_rankings: list[list[tuple[int, float]]] = []
 
@@ -141,24 +152,44 @@ class RagPipeline:
                 bm25_rankings.append(self.bm25.search(qtext, cfg.recall_k))
 
         fused: dict[int, dict] = {}
+        # 每条通道的总权重固定：关键词通道有「原问题 + 关键词串」两条查询，
+        # 不按查询条数归一，BM25 实际会比配置值更重，向量通道就被压掉
+        vec_norm = 1.0 / max(len(vector_rankings), 1)
+        bm25_norm = 1.0 / max(len(bm25_rankings), 1)
         for ranking in vector_rankings:
             for rank, (idx, score) in enumerate(ranking):
-                entry = fused.setdefault(idx, {"rrf": 0.0, "vector": 0.0, "bm25": 0.0})
-                entry["rrf"] += self.settings.vector_weight / (self.settings.rrf_k + rank + 1)
+                entry = fused.setdefault(idx, {"rrf": 0.0, "vector": 0.0, "bm25": 0.0, "in_vec": 0, "in_bm25": 0})
+                entry["rrf"] += (
+                    self.settings.vector_weight * vec_norm / (self.settings.rrf_k + rank + 1)
+                )
                 entry["vector"] = max(entry["vector"], score)
+                entry["in_vec"] = 1
         for ranking in bm25_rankings:
             for rank, (idx, score) in enumerate(ranking):
-                entry = fused.setdefault(idx, {"rrf": 0.0, "vector": 0.0, "bm25": 0.0})
-                entry["rrf"] += self.settings.bm25_weight / (self.settings.rrf_k + rank + 1)
+                entry = fused.setdefault(idx, {"rrf": 0.0, "vector": 0.0, "bm25": 0.0, "in_vec": 0, "in_bm25": 0})
+                entry["rrf"] += (
+                    self.settings.bm25_weight * bm25_norm / (self.settings.rrf_k + rank + 1)
+                )
                 entry["bm25"] = max(entry["bm25"], score)
+                entry["in_bm25"] = 1
 
         candidates: list[Retrieved] = []
         for idx, entry in fused.items():
             chunk = self.chunks[idx]
             score = entry["rrf"]
+            # 双通道都召回才拿满分。不对称惩罚：只在 BM25 命中的片段最可疑
+            # （口语化提问里「三天」「钱」这类词会把不相干的制度段拽上来），
+            # 只在向量命中的片段风险小得多，轻罚。
+            if entry["in_bm25"] and not entry["in_vec"]:
+                score *= SINGLE_CHANNEL_PENALTY
+            elif entry["in_vec"] and not entry["in_bm25"]:
+                score *= 0.95
             if cfg.use_authority:
-                score *= AUTHORITY_WEIGHTS.get(chunk.doc_type, 1.0)
-                score *= STATUS_PENALTY.get(chunk.status, 1.0)
+                if version_hint and chunk.doc_type == "archive":
+                    pass  # 问的就是废止版，权威度与时效罚分都不该作用于它
+                else:
+                    score *= AUTHORITY_WEIGHTS.get(chunk.doc_type, 1.0)
+                    score *= STATUS_PENALTY.get(chunk.status, 1.0)
             candidates.append(
                 Retrieved(
                     chunk=chunk,
@@ -172,14 +203,21 @@ class RagPipeline:
 
         if cfg.use_rerank and self.reranker.name != "none":
             head = candidates[: max(cfg.top_k, self.settings.rerank_candidates)]
-            reranked = self.reranker.rerank(variant_queries[0], head)
+            # 一阶段名次（RRF 融合结果）留作兜底信号
+            first_stage = {id(item): rank for rank, item in enumerate(head)}
+            rerank_query = variant_queries[-1] if len(variant_queries) > 1 else variant_queries[0]
+            reranked = self.reranker.rerank(rerank_query, head)
+            raw = [float(item.rerank_score or 0.0) for item in reranked]
+            lo, hi = (min(raw), max(raw)) if raw else (0.0, 1.0)
+            span = (hi - lo) or 1.0
             for item in reranked:
-                if cfg.use_authority:
-                    item.score = (item.rerank_score or 0) * AUTHORITY_WEIGHTS.get(
-                        item.chunk.doc_type, 1.0
-                    ) * STATUS_PENALTY.get(item.chunk.status, 1.0)
-                else:
-                    item.score = item.rerank_score or 0
+                ce = (float(item.rerank_score or 0.0) - lo) / span
+                # 融合而不是替换：cross-encoder 会误判「同一数值出现在摘要文档里」这类片段，
+                # 保留 30% 的一阶段名次信号可以把这类翻转压回去
+                item.score = 0.7 * ce + 0.3 * (1.0 / (1.0 + first_stage.get(id(item), len(head))))
+                if cfg.use_authority and not (version_hint and item.chunk.doc_type == "archive"):
+                    item.score *= AUTHORITY_WEIGHTS.get(item.chunk.doc_type, 1.0)
+                    item.score *= STATUS_PENALTY.get(item.chunk.status, 1.0)
             candidates = sorted(reranked, key=lambda x: -x.score)
 
         return candidates[: cfg.top_k]
@@ -198,6 +236,17 @@ class RagPipeline:
             top_k=self.settings.top_k,
         )
         t0 = time.perf_counter()
+
+        # 路由优先于检索：该拒的题必须先拒，检索到什么都不该答
+        if cfg.use_router:
+            route = route_question(question)
+            if not route.is_kb:
+                return Answer(
+                    question=question,
+                    text=route.reply,
+                    mode="routed",
+                    debug={"route": route.category, "route_reason": route.reason},
+                )
         queries = (
             self.rewriter.rewrite(question, history) if cfg.use_rewrite else [question]
         ) or [question]
@@ -209,7 +258,14 @@ class RagPipeline:
             "queries": queries,
             "latency_ms": {},
         }
-        answer = generate_answer(question, contexts, history, self.llm, debug=dbg if debug else None)
+        answer = generate_answer(
+            question,
+            contexts,
+            history,
+            self.llm,
+            debug=dbg if debug else None,
+            sel_query=(f"{question} {expand_query(question)}" if cfg.use_rewrite else question),
+        )
         t3 = time.perf_counter()
         if debug:
             answer.debug.update(

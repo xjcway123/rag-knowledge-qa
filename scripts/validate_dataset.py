@@ -33,6 +33,11 @@ def main() -> int:
     ]
     problems = []
     for item in items:
+        # 拒答题（target_route 非 kb）本来就没有 gold 证据，只校验话术关键词
+        if item.get("expected_route", "kb") != "kb":
+            if not item.get("required_keywords"):
+                problems.append(f"{item['id']} 拒答题缺少 required_keywords")
+            continue
         if not item.get("gold_evidence"):
             problems.append(f"{item['id']} 缺少 gold_evidence")
             continue

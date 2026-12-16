@@ -31,7 +31,7 @@ try:
 except FileNotFoundError:
     pipeline.build()
 
-app = FastAPI(title="企业制度知识库问答 API", version="0.1.0")
+app = FastAPI(title="基金产品与合规知识库问答 API", version="0.2.0")
 
 
 class Turn(BaseModel):

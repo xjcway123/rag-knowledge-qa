@@ -78,6 +78,10 @@ class QueryRewriter:
             variants = self._rule_variants(question, history)
         else:
             variants = [question, *variants]
+        # 口语化提问补上书面术语，让检索能在制度原文里对上号
+        expansion = expand_query(question)
+        if expansion:
+            variants.append(f"{question} {expansion}")
         # 去重（保序）
         seen: set[str] = set()
         out: list[str] = []
@@ -92,3 +96,26 @@ class QueryRewriter:
 def keyword_query(question: str) -> str:
     """关键词式查询，只喂给 BM25：向量模型对「空格分隔的关键词串」不敏感，喂进去只会引入噪声。"""
     return " ".join(tokenize(question))
+
+
+# 口语 → 书面语扩展表。客服与客户的实际提问和制度原文几乎不会用同一批词，
+# 这里只做「补词」不做改写，命中即把书面术语追加到查询里。
+EXPANSIONS: list[tuple[str, str]] = [
+    ("手续费|费用|贵不贵", "申购费 管理费 托管费 销售服务费 费率"),
+    ("反悔|不想要了|退回来", "撤单 冷静期 赎回"),
+    ("赔本金|保本|亏了谁赔", "保本 保收益 不承诺"),
+    ("钱没到|还没到|迟迟不到", "到账 赎回款 确认 工作日"),
+    ("三天|几天", "T+1 T+3 工作日"),
+    ("阿姨|老人|年纪大|岁数", "65 周岁 二次确认 适当性"),
+    ("乱发|宣传材料|夸大", "信息披露 宣传物料 违规 合规审查"),
+    ("谁管|找谁|归谁", "合规部门 责任部门 报告"),
+]
+
+
+def expand_query(question: str) -> str:
+    """返回补词后的查询；没有命中扩展表时返回空串。"""
+    extra: list[str] = []
+    for pattern, terms in EXPANSIONS:
+        if re.search(pattern, question):
+            extra.append(terms)
+    return " ".join(extra)
