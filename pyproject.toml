@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kbqa"
+version = "0.1.0"
+description = "面向企业制度文档的 RAG 问答系统：混合检索 + 重排 + 引用溯源"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "fastembed==0.10.0",
+  "faiss-cpu==1.16.1",
+  "numpy>=1.26",
+  "jieba==0.42.1",
+  "pypdf==7.4.0",
+  "openai>=1.40",
+  "python-dotenv>=1.0",
+  "streamlit==1.68.0",
+  "fastapi==0.168.1",
+  "uvicorn[standard]>=0.30",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["kbqa", "kbqa.ingest", "kbqa.index"]

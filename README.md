@@ -41,7 +41,7 @@ flowchart LR
 
 ```bash
 python -m venv .venv && .venv/Scripts/activate      # Windows；Linux/macOS 用 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .                                    # 等价于 requirements.txt，并把 kbqa 装进环境
 cp .env.example .env                                # 不填 LLM Key 也能跑（抽取式兜底）
 
 python -m kbqa.cli build                            # 建索引（首次会下载 ~90MB 向量模型 + 1GB 重排模型）
