@@ -32,17 +32,23 @@ REPLIES: dict[str, str] = {
     ),
 }
 
-# 顺序即优先级：先判投资建议（风险最高），再判个人数据，最后判无关问题
+# 顺序即优先级：先判个人数据（带「我」的账目问题若归到投资建议，话术会答错方向），
+# 再判投资建议（风险最高），最后判无关问题
 ADVISORY_PATTERNS = [
     r"能不能买", r"能买吗", r"该不该买", r"该买", r"买哪只", r"哪只(基金)?好", r"值得买", r"值不值",
     r"帮我推荐", r"推荐.{0,8}(基金|产品)", r"会不会涨", r"会涨", r"能涨", r"会跌", r"能赚",
-    r"赚多少", r"收益(会|能)?(怎么样|如何)", r"预测", r"涨到", r"抄底", r"加仓", r"减仓",
-    r"最佳买点", r"什么时候买", r"帮我选", r"这基金行不行", r"能不能涨",
+    r"赚多少", r"赚(了)?多少", r"亏(了)?多少", r"收益(会|能|有)?(怎么样|如何|多少)", r"预测", r"涨到",
+    r"抄底", r"加仓", r"减仓", r"最佳买点", r"什么时候买", r"帮我选", r"这基金行不行", r"能不能涨",
+    r"上车", r"该不该", r"要不要买", r"能不能进",
 ]
+# 只认「第一人称 + 账目语境」，否则会误伤知识库题：
+# 「员工用哪个系统查客户持仓」「客户持仓截图能发群里吗」都不是个人数据问题
 PERSONAL_DATA_PATTERNS = [
-    r"我的(持仓|收益|账户|余额|资产|份额|亏损|盈亏)",
-    r"我(买|持有|申购|赎)了(多少|几)", r"我赚了", r"我亏了", r"我还剩",
-    r"我(买|持有)的.{0,10}(亏|赚)", r"帮我查.{0,8}(持仓|收益|余额)",
+    r"我(的)?(持仓|收益|账户|余额|资产|份额|亏损|盈亏)",
+    r"我[^，。？?]{0,8}(买|持有|申购|赎)了?(多少|几)",
+    r"我赚了", r"我亏了", r"我还剩",
+    r"我[^，。？?]{0,8}(买|持有|申购)的[^，。？?]{0,25}(赚|亏|收益|涨|跌|多少)",
+    r"帮我查[^，。？?]{0,10}(持仓|收益|余额|账户)",
 ]
 OUT_OF_SCOPE_PATTERNS = [
     r"天气", r"彩票", r"比特币", r"上证指数", r"大盘", r"汇率", r"讲个笑话", r"你是谁",
@@ -81,14 +87,14 @@ def _match(patterns: list[str], text: str) -> str | None:
 def route_question(question: str) -> Route:
     """规则路由：命中即分流。规则短、可解释、可回归测试，比小模型分类器更稳。"""
     text = re.sub(r"\s+", "", question or "")
+    hit = _match(PERSONAL_DATA_PATTERNS, text)
+    if hit:
+        return Route(PERSONAL_DATA, f"命中个人数据类表述：{hit}", REPLIES[PERSONAL_DATA])
     hit = _match(ADVISORY_PATTERNS, text)
     if hit:
         if hit in PURCHASE_PERMISSION and _match(SUITABILITY_PATTERNS, text):
             return Route(KB, "", "")
         return Route(ADVISORY, f"命中投资建议类表述：{hit}", REPLIES[ADVISORY])
-    hit = _match(PERSONAL_DATA_PATTERNS, text)
-    if hit:
-        return Route(PERSONAL_DATA, f"命中个人数据类表述：{hit}", REPLIES[PERSONAL_DATA])
     hit = _match(OUT_OF_SCOPE_PATTERNS, text)
     if hit:
         return Route(OUT_OF_SCOPE, f"命中域外问题表述：{hit}", REPLIES[OUT_OF_SCOPE])

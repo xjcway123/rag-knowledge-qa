@@ -73,8 +73,10 @@ class Answer:
     contexts: list[Retrieved] = field(default_factory=list)
     citations: list[Citation] = field(default_factory=list)
     queries: list[str] = field(default_factory=list)
-    mode: str = "llm"  # llm | extractive
+    mode: str = "llm"  # llm | extractive | routed
     debug: dict[str, Any] = field(default_factory=dict)
+    # 引用回查发现的问题（数字/编号在其引用片段里找不到）。为空表示通过。
+    warnings: list[str] = field(default_factory=list)
 
     def context_texts(self) -> list[str]:
         return [item.chunk.text for item in self.contexts]

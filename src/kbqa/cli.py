@@ -36,6 +36,10 @@ def _pipeline(settings: Settings) -> RagPipeline:
 
 def _show(answer, verbose: bool) -> None:
     print("\n" + answer.text)
+    if getattr(answer, "warnings", None):
+        print("\n⚠ 引用回查未通过（数字与所引片段不一致，建议人工复核）：")
+        for w in answer.warnings:
+            print(f"  - {w}")
     if answer.citations:
         print("\n来源：")
         for cite in answer.citations:

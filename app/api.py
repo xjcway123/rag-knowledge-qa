@@ -62,6 +62,8 @@ class AskResponse(BaseModel):
     citations: list[CitationOut]
     queries: list[str] = Field(default_factory=list)
     latency: dict = Field(default_factory=dict)
+    # 引用回查问题：数字不在所引用的片段里，或答了数字没标引用。空列表表示通过。
+    warnings: list[str] = Field(default_factory=list)
 
 
 @app.get("/health")
@@ -103,6 +105,7 @@ def ask(req: AskRequest) -> AskResponse:
         latency={
             k: v for k, v in (answer.debug or {}).items() if k.endswith("_ms")
         },
+        warnings=list(answer.warnings),
     )
 
 

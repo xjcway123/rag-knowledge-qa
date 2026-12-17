@@ -12,6 +12,14 @@ from .text import split_sentences, tokenize
 # 问「多久/多少/上限」这类问题时，答案必然是一个数量，不含数字的句子要降权
 QUANTITY_RE = re.compile(r"多久|多少|几天|几个|几小时|几点|上限|阈值|比例|费率|时限|有效期|不少于|超过|达到")
 
+# 引用回查用的数字/编号模式（金额、比例、代码、期限都算）
+NUM_RE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
+
+
+def _flat(text: str) -> str:
+    """把数字文本归一：去掉逗号与空格，便于在片段里做包含判断。"""
+    return re.sub(r"[\s,，]", "", text or "")
+
 SYSTEM_PROMPT = (
     "你是基金产品要素与合规知识库问答助手，服务对象是客服与投顾助理，只依据给定的【资料】回答：\n"
     "1. 不得使用资料以外的知识，不得推测、不得补全不存在的条款；\n"
@@ -22,6 +30,7 @@ SYSTEM_PROMPT = (
     "6. 不提供投资建议、不预测涨跌、不承诺收益；遇到这类问题说明边界并引导转持牌投顾；\n"
     "7. 引用编号只在 [1] 到 [5] 之间，不得引用上下文中不存在的编号；\n"
     "8. 先给结论，再给适用条件，总字数控制在 300 字以内；直接输出答案，不要输出思考过程。\n"
+    "9. 数值类问题要把资料里同一指标的多档取值、上限与例外一并列出（如现金 5 万与转账 20 万的两个阈值），不要只给最直接的一个数字。\n"
 )
 
 ABSTAIN = "资料中未提及相关内容，无法据此回答该问题。"
@@ -198,6 +207,39 @@ def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 4) ->
     return "；".join(lines) + "。"
 
 
+def verify_citations(text: str, contexts: Sequence[Retrieved]) -> list[str]:
+    """引用回查：句子里的数字/编号必须能在它引用的片段里找到。
+
+    `parse_citations` 只保证编号在 1..N 之内，不保证「引用了对的段落」。
+    这里做第二道闸：答了数字但没标引用、或标了引用但该片段没有这个数字，
+    都会记录为 warning（不阻断输出，交给上层决定降级或加人工确认标记）。
+    """
+    if not contexts:
+        return []
+    pool = {i: _flat(item.chunk.text) for i, item in enumerate(contexts, start=1)}
+    # 引用编号常写在句末标点之后（"……条款。[4]"），按标点切句会把它切到下一句，
+    # 导致「有引用却判成没引用」。先把紧跟标点的 [n] 挪回标点前。
+    text = re.sub(r"([。；\n])\s*((?:\[\d+\]\s*)+)", lambda m: m.group(2).strip() + m.group(1), text or "")
+    # 整段引用池：答案常在结尾统一标一组引用，覆盖前面若干句，这也算合法
+    all_cited = [int(c) for c in re.findall(r"\[(\d+)\]", text) if 1 <= int(c) <= len(contexts)]
+    whole = " ".join(pool[i] for i in all_cited)
+    warnings: list[str] = []
+    for sent in re.split(r"[。；\n]", text):
+        sent = sent.strip()
+        if not sent:
+            continue
+        nums = [t for t in NUM_RE.findall(sent) if len(t) >= 2]
+        if not nums:
+            continue
+        cited = [int(c) for c in re.findall(r"\[(\d+)\]", sent) if 1 <= int(c) <= len(contexts)]
+        haystack = " ".join(pool[i] for i in cited) if cited else whole
+        missing = [t for t in nums if _flat(t) not in haystack]
+        if missing:
+            where = f"[{'/'.join(map(str, cited))}]" if cited else "全部引用片段"
+            warnings.append(f"数字 {missing} 不在{where}中：{sent[:40]}")
+    return warnings
+
+
 def generate_answer(
     question: str,
     contexts: Sequence[Retrieved],
@@ -218,6 +260,7 @@ def generate_answer(
             contexts=list(contexts),
             citations=parse_citations(text, contexts),
             mode="extractive",
+            warnings=verify_citations(text, contexts),
         )
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
@@ -240,6 +283,7 @@ def generate_answer(
         contexts=list(contexts),
         citations=parse_citations(text or "", contexts),
         mode="llm",
+        warnings=verify_citations(text or "", contexts),
     )
     if debug is not None:
         answer.debug = debug
