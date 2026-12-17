@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -12,6 +13,33 @@ import streamlit as st
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "src"))
+
+
+def _seed_env_from_secrets() -> None:
+    """云端（Streamlit Cloud / Space）把配置放在 secrets 里，这里转进环境变量。
+
+    Settings.from_env() 只读 os.environ，若不转，云端就没法用 secrets 覆盖
+    rerank 后端或 LLM 端点。已存在的环境变量优先，不覆盖。
+    """
+    keys = (
+        "KBQA_RERANK_BACKEND",
+        "KBQA_EMBED_BACKEND",
+        "KBQA_LLM_MODEL",
+        "KBQA_LLM_BASE_URL",
+        "KBQA_LLM_API_KEY",
+        "KBQA_REWRITE_BACKEND",
+        "KBQA_ROUTER",
+    )
+    try:
+        secrets = dict(st.secrets)
+    except Exception:
+        return
+    for key in keys:
+        if key not in os.environ and key in secrets:
+            os.environ[key] = str(secrets[key])
+
+
+_seed_env_from_secrets()
 
 from kbqa.config import RunConfig, Settings  # noqa: E402
 from kbqa.ingest.loader import save_upload  # noqa: E402
