@@ -1,0 +1,4110 @@
+{
+ "meta": {
+  "generated_at": "2026-12-17 10:48:17",
+  "corpus_docs": 15,
+  "chunks": 87,
+  "chunk_size": 500,
+  "chunk_overlap": 50,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "dim": 512,
+  "vector_backend": "faiss",
+  "reranker": "cross_encoder",
+  "gen_mode": "llm",
+  "n_items": 85,
+  "n_kb": 75,
+  "n_refusal": 10,
+  "settings": {
+   "corpus_dir": "C:\\Users\\15820\\Doubao\\chats\\2026-12-16\\new-chat\\rag-knowledge-qa\\corpus",
+   "index_dir": "C:\\Users\\15820\\Doubao\\chats\\2026-12-16\\new-chat\\rag-knowledge-qa\\storage\\index",
+   "chunk_size": 500,
+   "chunk_overlap": 50,
+   "recall_k": 16,
+   "top_k": 5,
+   "rrf_k": 60,
+   "vector_weight": 0.6,
+   "bm25_weight": 0.4,
+   "embedding_backend": "local",
+   "embedding_model": "BAAI/bge-small-zh-v1.5",
+   "embedding_dim": 512,
+   "embed_api_base": "",
+   "embed_api_model": "",
+   "rerank_backend": "auto",
+   "rerank_model": "BAAI/bge-reranker-base",
+   "rerank_candidates": 10,
+   "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+   "llm_base_url": "http://127.0.0.1:11434/v1",
+   "llm_temperature": 0.1,
+   "llm_max_tokens": 400,
+   "rewrite_enabled": true,
+   "rewrite_num": 3,
+   "router_enabled": true
+  }
+ },
+ "results": [
+  {
+   "summary": {
+    "variant": "full",
+    "n": 85,
+    "n_kb": 75,
+    "n_refusal": 10,
+    "evidence_recall": 0.9733,
+    "hit_rate": 0.9733,
+    "mrr": 0.896,
+    "doc_hit_rate": 1.0,
+    "keyword_coverage": 0.94,
+    "grounding": 0.9962,
+    "route_accuracy": 1.0,
+    "refusal_recall": 1.0,
+    "false_refusal_rate": 0.0,
+    "pass_rate": 0.8941,
+    "kb_pass_rate": 0.88,
+    "latency_ms": 13419.6,
+    "mode": "llm",
+    "config": {
+     "use_rewrite": true,
+     "use_bm25": true,
+     "use_rerank": true,
+     "use_authority": true,
+     "use_multi_query": true,
+     "use_router": true,
+     "recall_k": 16,
+     "top_k": 5
+    }
+   },
+   "records": [
+    {
+     "id": "q01",
+     "question": "青禾科技成长的基金代码是多少？",
+     "tags": [
+      "code"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "青禾科技成长的基金代码是 005302 [1]。",
+     "queries": [],
+     "gold_docs": [
+      "01-产品体系与术语规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "01-产品体系与术语规范",
+      "02-基金分类与风险等级",
+      "01-产品体系与术语规范",
+      "01-产品体系与术语规范",
+      "01-产品体系与术语规范"
+     ],
+     "context_ids": [
+      "01-产品体系与术语规范#001",
+      "02-基金分类与风险等级#001",
+      "01-产品体系与术语规范#002",
+      "01-产品体系与术语规范#003",
+      "01-产品体系与术语规范#000"
+     ],
+     "top_score": [
+      1.0,
+      0.6368,
+      0.4721,
+      0.4543,
+      0.4208
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q02",
+     "question": "A 类份额和 C 类份额在收费上有什么区别？",
+     "tags": [
+      "compare"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "A 类份额收取申购费、不收销售服务费；C 类份额免申购费、按年收取销售服务费。股票型 C 类销售服务费为 0.4%/年，混合型 C 类为 0.3%/年。[1][2][3]",
+     "queries": [],
+     "gold_docs": [
+      "01-产品体系与术语规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "01-产品体系与术语规范",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "10-客服速查卡（摘要）",
+      "03-费率体系与费用计算"
+     ],
+     "context_ids": [
+      "01-产品体系与术语规范#002",
+      "03-费率体系与费用计算#002",
+      "03-费率体系与费用计算#003",
+      "10-客服速查卡（摘要）#001",
+      "03-费率体系与费用计算#005"
+     ],
+     "top_score": [
+      0.85,
+      0.7002,
+      0.5445,
+      0.3771,
+      0.3766
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q03",
+     "question": "员工用哪个系统查询产品要素和客户持仓？",
+     "tags": [
+      "system"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "员工使用投顾工作台 WealthDesk 查询产品要素和客户持仓。[1]",
+     "queries": [],
+     "gold_docs": [
+      "01-产品体系与术语规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "01-产品体系与术语规范",
+      "06-适当性管理与销售规范",
+      "07-客户投诉与应急处理",
+      "01-产品体系与术语规范",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "01-产品体系与术语规范#004",
+      "06-适当性管理与销售规范#004",
+      "07-客户投诉与应急处理#001",
+      "01-产品体系与术语规范#005",
+      "15-线上开户与远程双录细则#003"
+     ],
+     "top_score": [
+      1.0,
+      0.7512,
+      0.739,
+      0.703,
+      0.5486
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q04",
+     "question": "客服对外答复时可以引用第三方研报的结论吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。客服对外答复时不得引用第三方研报结论。[1]",
+     "queries": [],
+     "gold_docs": [
+      "01-产品体系与术语规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "01-产品体系与术语规范",
+      "10-客服速查卡（摘要）",
+      "14-信息披露违规与问责",
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理"
+     ],
+     "context_ids": [
+      "01-产品体系与术语规范#005",
+      "10-客服速查卡（摘要）#004",
+      "14-信息披露违规与问责#003",
+      "07-客户投诉与应急处理#002",
+      "07-客户投诉与应急处理#001"
+     ],
+     "top_score": [
+      1.0,
+      0.473,
+      0.3595,
+      0.2546,
+      0.234
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q05",
+     "question": "R4 风险等级的产品可以卖给 C3 客户吗？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。R4 风险等级的产品不得销售给 C3 客户，因为产品风险等级不得高于客户风险承受能力等级，C3 客户的风险承受能力等级低于 R4 产品要求的等级，系统会在下单环节拦截。[1]",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#003",
+      "06-适当性管理与销售规范#000",
+      "02-基金分类与风险等级#002",
+      "02-基金分类与风险等级#001",
+      "02-基金分类与风险等级#004"
+     ],
+     "top_score": [
+      1.0,
+      0.5921,
+      0.3816,
+      0.3158,
+      0.2737
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q06",
+     "question": "股票型基金的风险等级有什么要求？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "股票型基金的风险等级不低于 R3。[1]",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级",
+      "13-风险控制与流动性管理"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#000",
+      "02-基金分类与风险等级#002",
+      "02-基金分类与风险等级#003",
+      "02-基金分类与风险等级#001",
+      "13-风险控制与流动性管理#001"
+     ],
+     "top_score": [
+      1.0,
+      0.7073,
+      0.6424,
+      0.6274,
+      0.5101
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q07",
+     "question": "客户的风险测评有效期是多久？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "客户的风险测评有效期为 2 年。[1]",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "13-风险控制与流动性管理",
+      "12-机构与专户业务流程",
+      "02-基金分类与风险等级"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#002",
+      "06-适当性管理与销售规范#000",
+      "13-风险控制与流动性管理#004",
+      "12-机构与专户业务流程#002",
+      "02-基金分类与风险等级#001"
+     ],
+     "top_score": [
+      0.873,
+      0.85,
+      0.415,
+      0.3018,
+      0.2735
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q08",
+     "question": "产品风险等级多久复核一次？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "产品风险等级每季度复核一次。[1]",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "13-风险控制与流动性管理",
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#004",
+      "06-适当性管理与销售规范#000",
+      "13-风险控制与流动性管理#005",
+      "02-基金分类与风险等级#003",
+      "02-基金分类与风险等级#002"
+     ],
+     "top_score": [
+      1.0,
+      0.6799,
+      0.6301,
+      0.5616,
+      0.4595
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q09",
+     "question": "货币基金承诺保本保收益吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不承诺保本保收益。货币基金风险等级为 R1，但不承诺保本保收益 [1]。根据《产品体系与术语规范》，对外不得使用“保本”“保收益”等表述 [2]。  \n\n适用条件：依据《基金分类与风险等级》中货币基金定义及合规禁止性表述规定。资料中未提及货币基金是否实际发生亏损或保本机制，仅明确不承诺保本保收益。",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "01-产品体系与术语规范",
+      "06-适当性管理与销售规范",
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#000",
+      "01-产品体系与术语规范#005",
+      "06-适当性管理与销售规范#002",
+      "03-费率体系与费用计算#004",
+      "11-定投与智能投顾服务规范#004"
+     ],
+     "top_score": [
+      1.0,
+      0.7547,
+      0.6404,
+      0.3431,
+      0.2926
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q10",
+     "question": "客户要求购买超出自身等级的产品，能否用拆分下单的方式处理？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不能。客户主动要求购买超出其风险承受能力等级的产品时，不得通过任何方式变通处理，包括拆分下单。[1]",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "07-客户投诉与应急处理",
+      "01-产品体系与术语规范",
+      "07-客户投诉与应急处理"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#003",
+      "06-适当性管理与销售规范#000",
+      "07-客户投诉与应急处理#001",
+      "01-产品体系与术语规范#004",
+      "07-客户投诉与应急处理#003"
+     ],
+     "top_score": [
+      0.85,
+      0.8035,
+      0.7001,
+      0.5645,
+      0.4267
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q11",
+     "question": "C4 进取型客户可以买 R5 产品吗？",
+     "tags": [
+      "multi_hop"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。产品风险等级不得高于客户风险承受能力等级，C4 客户不得购买 R5 产品，系统会在下单环节拦截。[1]",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "01-产品体系与术语规范",
+      "06-适当性管理与销售规范",
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#003",
+      "01-产品体系与术语规范#004",
+      "06-适当性管理与销售规范#000",
+      "06-适当性管理与销售规范#001",
+      "15-线上开户与远程双录细则#003"
+     ],
+     "top_score": [
+      1.0,
+      0.4974,
+      0.383,
+      0.3726,
+      0.3429
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q12",
+     "question": "A 类份额的申购费率是多少？通过代销渠道申购执行什么费率？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "A 类份额的申购费率为 1.5%，通过代销渠道申购执行 1.2%。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范",
+      "04-申购赎回与确认规则",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#003",
+      "11-定投与智能投顾服务规范#000",
+      "04-申购赎回与确认规则#002",
+      "03-费率体系与费用计算#005",
+      "03-费率体系与费用计算#000"
+     ],
+     "top_score": [
+      1.0,
+      0.4503,
+      0.3903,
+      0.3652,
+      0.3391
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q13",
+     "question": "管理费和托管费是单独向客户收取的吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "管理费和托管费不单独向客户收取，已包含在基金净值中，客户通过净值承担。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范",
+      "10-客服速查卡（摘要）",
+      "03-费率体系与费用计算",
+      "08-反洗钱与合规审查"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#001",
+      "11-定投与智能投顾服务规范#003",
+      "10-客服速查卡（摘要）#001",
+      "03-费率体系与费用计算#007",
+      "08-反洗钱与合规审查#004"
+     ],
+     "top_score": [
+      0.8296,
+      0.7699,
+      0.6587,
+      0.5579,
+      0.4163
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q14",
+     "question": "持有 20 天后赎回要收多少赎回费？",
+     "tags": [
+      "numeric",
+      "table"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "持有 20 天后赎回，赎回费率为 0.5%。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "04-申购赎回与确认规则",
+      "11-定投与智能投顾服务规范",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#004",
+      "03-费率体系与费用计算#007",
+      "04-申购赎回与确认规则#001",
+      "11-定投与智能投顾服务规范#001",
+      "04-申购赎回与确认规则#003"
+     ],
+     "top_score": [
+      1.0,
+      0.6494,
+      0.5746,
+      0.456,
+      0.2816
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q15",
+     "question": "申购「青禾稳健增利 A」10,000 元，申购费是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "申购费为 148.28 元。[1]  \n适用条件：客户通过代销渠道申购「青禾稳健增利 A」A 类份额，单笔金额 10,000 元，未超过 100 万元，故适用前端申购费率 1.5%（代销渠道执行 1.2%），但示例中明确计算为 1.5% 计费，实际执行以渠道为准，此处按示例计算结果为准。[2]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#005",
+      "03-费率体系与费用计算#003",
+      "03-费率体系与费用计算#002",
+      "11-定投与智能投顾服务规范#000",
+      "04-申购赎回与确认规则#002"
+     ],
+     "top_score": [
+      1.0,
+      0.7939,
+      0.5362,
+      0.5074,
+      0.5038
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q16",
+     "question": "费率调整需要提前多久公告？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "费率调整需提前 10 个工作日公告。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "05-净值披露与定期报告",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "08-反洗钱与合规审查"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#006",
+      "05-净值披露与定期报告#002",
+      "03-费率体系与费用计算#004",
+      "03-费率体系与费用计算#000",
+      "08-反洗钱与合规审查#003"
+     ],
+     "top_score": [
+      1.0,
+      0.5602,
+      0.4079,
+      0.3621,
+      0.2513
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q17",
+     "question": "货币基金赎回要收赎回费吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "货币基金赎回不收赎回费。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范",
+      "03-费率体系与费用计算",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#004",
+      "11-定投与智能投顾服务规范#001",
+      "03-费率体系与费用计算#007",
+      "04-申购赎回与确认规则#003",
+      "04-申购赎回与确认规则#005"
+     ],
+     "top_score": [
+      1.0,
+      0.768,
+      0.4861,
+      0.2089,
+      0.1946
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q18",
+     "question": "客服可以口头承诺给客户更低的费率吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。客服不得口头承诺「申请更低的费率」或「返还部分费用」，如需优惠只能引用当期正式活动规则。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "10-客服速查卡（摘要）",
+      "06-适当性管理与销售规范",
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#006",
+      "10-客服速查卡（摘要）#003",
+      "06-适当性管理与销售规范#002",
+      "07-客户投诉与应急处理#000",
+      "07-客户投诉与应急处理#001"
+     ],
+     "top_score": [
+      1.0,
+      0.4395,
+      0.4307,
+      0.2592,
+      0.2321
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q19",
+     "question": "15:00 之后提交的申购申请按哪一天的净值计算？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "15:00 之后提交的申购申请顺延至下一交易日处理，按顺延后交易日的净值计算。[1]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "06-适当性管理与销售规范",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#000",
+      "04-申购赎回与确认规则#004",
+      "04-申购赎回与确认规则#001",
+      "06-适当性管理与销售规范#005",
+      "04-申购赎回与确认规则#006"
+     ],
+     "top_score": [
+      0.85,
+      0.5163,
+      0.4962,
+      0.3965,
+      0.357
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q20",
+     "question": "申购后多久确认份额？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "申购后 T+1 日确认份额 [1]。  \n适用条件：申购申请在交易日 15:00 前提交，且按当日净值计算份额。[4]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "12-机构与专户业务流程",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#001",
+      "04-申购赎回与确认规则#004",
+      "12-机构与专户业务流程#002",
+      "04-申购赎回与确认规则#000",
+      "04-申购赎回与确认规则#003"
+     ],
+     "top_score": [
+      1.0,
+      0.7216,
+      0.6407,
+      0.637,
+      0.6117
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q21",
+     "question": "赎回款一般多久到账？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "赎回款一般 T+1 到账。[1]  \n适用条件：适用于货币基金；非专户产品；未触发巨额赎回情形。  \n注：专户产品赎回款在开放日后 5 个工作日内到账 [4]；若触发巨额赎回，客服不得承诺「全额当日到账」 [5]。",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "03-费率体系与费用计算",
+      "12-机构与专户业务流程",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#001",
+      "04-申购赎回与确认规则#000",
+      "03-费率体系与费用计算#004",
+      "12-机构与专户业务流程#001",
+      "04-申购赎回与确认规则#003"
+     ],
+     "top_score": [
+      1.0,
+      0.6562,
+      0.561,
+      0.5212,
+      0.4522
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "q22",
+     "question": "直销渠道的起购金额是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "直销渠道的起购金额是 1,000 元。[1]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "03-费率体系与费用计算",
+      "12-机构与专户业务流程",
+      "07-客户投诉与应急处理",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#002",
+      "03-费率体系与费用计算#003",
+      "12-机构与专户业务流程#001",
+      "07-客户投诉与应急处理#000",
+      "15-线上开户与远程双录细则#004"
+     ],
+     "top_score": [
+      1.0,
+      0.5013,
+      0.3925,
+      0.1927,
+      0.166
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q23",
+     "question": "巨额赎回的触发比例是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "巨额赎回的触发比例是单日赎回申请超过基金总份额 10%。[3]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      3
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.3333,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "13-风险控制与流动性管理",
+      "08-反洗钱与合规审查",
+      "04-申购赎回与确认规则",
+      "03-费率体系与费用计算",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "13-风险控制与流动性管理#002",
+      "08-反洗钱与合规审查#001",
+      "04-申购赎回与确认规则#003",
+      "03-费率体系与费用计算#004",
+      "04-申购赎回与确认规则#001"
+     ],
+     "top_score": [
+      0.7831,
+      0.76,
+      0.5997,
+      0.3384,
+      0.2284
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q24",
+     "question": "15:00 之后还能撤单吗？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "15:00 后不可撤单。[1]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "04-申购赎回与确认规则",
+      "11-定投与智能投顾服务规范"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#004",
+      "06-适当性管理与销售规范#005",
+      "15-线上开户与远程双录细则#004",
+      "04-申购赎回与确认规则#000",
+      "11-定投与智能投顾服务规范#004"
+     ],
+     "top_score": [
+      0.931,
+      0.85,
+      0.5883,
+      0.4579,
+      0.2943
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q25",
+     "question": "货币基金快速赎回一天最多多少钱？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "货币基金快速赎回单日单户上限为 1 万元。[1]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "03-费率体系与费用计算",
+      "10-客服速查卡（摘要）",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#001",
+      "03-费率体系与费用计算#004",
+      "10-客服速查卡（摘要）#002",
+      "04-申购赎回与确认规则#003",
+      "04-申购赎回与确认规则#002"
+     ],
+     "top_score": [
+      0.9502,
+      0.7578,
+      0.6205,
+      0.5068,
+      0.3219
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q26",
+     "question": "变更分红方式要在什么时候提交？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "变更分红方式需在权益登记日前3个工作日提交。[1]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "05-净值披露与定期报告",
+      "12-机构与专户业务流程",
+      "08-反洗钱与合规审查",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#005",
+      "05-净值披露与定期报告#002",
+      "12-机构与专户业务流程#000",
+      "08-反洗钱与合规审查#000",
+      "04-申购赎回与确认规则#000"
+     ],
+     "top_score": [
+      1.0,
+      0.5515,
+      0.4385,
+      0.3561,
+      0.3149
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q27",
+     "question": "每天的基金净值什么时候披露？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "每天的基金净值在每个交易日15:00收盘后1小时内披露。[1]",
+     "queries": [],
+     "gold_docs": [
+      "05-净值披露与定期报告"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "14-信息披露违规与问责",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "05-净值披露与定期报告#000",
+      "05-净值披露与定期报告#001",
+      "05-净值披露与定期报告#002",
+      "14-信息披露违规与问责#001",
+      "04-申购赎回与确认规则#000"
+     ],
+     "top_score": [
+      1.0,
+      0.8124,
+      0.4173,
+      0.3971,
+      0.3879
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q28",
+     "question": "季度报告要在多久内披露？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "季度报告应在季度结束后15个工作日内披露。[1]",
+     "queries": [],
+     "gold_docs": [
+      "05-净值披露与定期报告"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "05-净值披露与定期报告",
+      "14-信息披露违规与问责",
+      "05-净值披露与定期报告",
+      "12-机构与专户业务流程",
+      "05-净值披露与定期报告"
+     ],
+     "context_ids": [
+      "05-净值披露与定期报告#001",
+      "14-信息披露违规与问责#001",
+      "05-净值披露与定期报告#000",
+      "12-机构与专户业务流程#002",
+      "05-净值披露与定期报告#002"
+     ],
+     "top_score": [
+      1.0,
+      0.4676,
+      0.3148,
+      0.2614,
+      0.1669
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q29",
+     "question": "年度报告的披露时限是多久？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "年度报告的披露时限是年度结束后 4 个月内。[1]",
+     "queries": [],
+     "gold_docs": [
+      "05-净值披露与定期报告"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "05-净值披露与定期报告",
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告"
+     ],
+     "context_ids": [
+      "05-净值披露与定期报告#001",
+      "14-信息披露违规与问责#001",
+      "14-信息披露违规与问责#004",
+      "05-净值披露与定期报告#003",
+      "05-净值披露与定期报告#002"
+     ],
+     "top_score": [
+      1.0,
+      0.5855,
+      0.5661,
+      0.4734,
+      0.4265
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q30",
+     "question": "客户问盘中估值，客服能当作正式净值答复吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不能。客服不得以「估算净值」「盘中估值」作为正式净值答复客户。[1]",
+     "queries": [],
+     "gold_docs": [
+      "05-净值披露与定期报告"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.5,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "06-适当性管理与销售规范",
+      "10-客服速查卡（摘要）"
+     ],
+     "context_ids": [
+      "05-净值披露与定期报告#000",
+      "05-净值披露与定期报告#003",
+      "05-净值披露与定期报告#004",
+      "06-适当性管理与销售规范#003",
+      "10-客服速查卡（摘要）#001"
+     ],
+     "top_score": [
+      1.0,
+      0.2456,
+      0.2284,
+      0.2147,
+      0.2134
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "q31",
+     "question": "对外展示业绩时必须同时展示什么？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "对外展示业绩时必须同时展示对应区间与同期业绩比较基准。[1]",
+     "queries": [],
+     "gold_docs": [
+      "05-净值披露与定期报告"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.5,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "15-线上开户与远程双录细则",
+      "01-产品体系与术语规范",
+      "14-信息披露违规与问责"
+     ],
+     "context_ids": [
+      "05-净值披露与定期报告#003",
+      "05-净值披露与定期报告#004",
+      "15-线上开户与远程双录细则#002",
+      "01-产品体系与术语规范#005",
+      "14-信息披露违规与问责#003"
+     ],
+     "top_score": [
+      1.0,
+      0.4078,
+      0.3481,
+      0.2909,
+      0.2108
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "q32",
+     "question": "官网、App、知识库三处净值不一致时以哪个数据为准？",
+     "tags": [
+      "multi_hop"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "以托管人复核后的数据为准 [1]。",
+     "queries": [],
+     "gold_docs": [
+      "05-净值披露与定期报告"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.5,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "05-净值披露与定期报告",
+      "01-产品体系与术语规范",
+      "01-产品体系与术语规范"
+     ],
+     "context_ids": [
+      "05-净值披露与定期报告#004",
+      "05-净值披露与定期报告#000",
+      "05-净值披露与定期报告#003",
+      "01-产品体系与术语规范#003",
+      "01-产品体系与术语规范#002"
+     ],
+     "top_score": [
+      1.0,
+      0.6236,
+      0.4667,
+      0.4407,
+      0.3963
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "q33",
+     "question": "客户风险测评过期了还能新增申购吗？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不能。客户风险测评过期后，不得新增申购，只能赎回。[1]",
+     "queries": [],
+     "gold_docs": [
+      "06-适当性管理与销售规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "04-申购赎回与确认规则",
+      "02-基金分类与风险等级",
+      "11-定投与智能投顾服务规范"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#000",
+      "15-线上开户与远程双录细则#001",
+      "04-申购赎回与确认规则#006",
+      "02-基金分类与风险等级#002",
+      "11-定投与智能投顾服务规范#002"
+     ],
+     "top_score": [
+      1.0,
+      0.4908,
+      0.4108,
+      0.388,
+      0.3565
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q34",
+     "question": "哪些产品的现场销售必须双录？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "R3 及以上产品的现场销售必须双录。[1]",
+     "queries": [],
+     "gold_docs": [
+      "06-适当性管理与销售规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "15-线上开户与远程双录细则",
+      "12-机构与专户业务流程",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#001",
+      "15-线上开户与远程双录细则#002",
+      "15-线上开户与远程双录细则#003",
+      "12-机构与专户业务流程#003",
+      "15-线上开户与远程双录细则#000"
+     ],
+     "top_score": [
+      1.0,
+      0.576,
+      0.2945,
+      0.2438,
+      0.2193
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q35",
+     "question": "双录资料要保存多久？",
+     "tags": [
+      "numeric",
+      "version"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "双录资料保存期限不少于20年 [1]。  \n适用条件：远程双录或现场销售R3及以上产品时，双录资料需保存不少于20年，且与开户资料保存期限一致，客户销户后仍需按此期限保存 [1]。  \n注：档案管理中违规处理记录保存不少于10年 [5]，但此为违规处理流程，非双录资料保存期限。",
+     "queries": [],
+     "gold_docs": [
+      "06-适当性管理与销售规范"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "15-线上开户与远程双录细则",
+      "06-适当性管理与销售规范",
+      "12-机构与专户业务流程",
+      "15-线上开户与远程双录细则",
+      "14-信息披露违规与问责"
+     ],
+     "context_ids": [
+      "15-线上开户与远程双录细则#005",
+      "06-适当性管理与销售规范#001",
+      "12-机构与专户业务流程#003",
+      "15-线上开户与远程双录细则#002",
+      "14-信息披露违规与问责#004"
+     ],
+     "top_score": [
+      0.952,
+      0.85,
+      0.7121,
+      0.422,
+      0.3426
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q36",
+     "question": "销售和客服沟通中哪些表述属于禁止使用？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "销售和客服沟通中禁止使用的表述包括：  \n- 保本、保收益、稳赚不赔、零风险；  \n- 承诺收益、保证年化回报、保证跑赢基准；  \n- 「这只基金明年一定涨」「现在是最佳买点」等预测性判断；  \n- 代客操作、代客决策、替客户选择产品。  \n\n[1]",
+     "queries": [],
+     "gold_docs": [
+      "06-适当性管理与销售规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "06-适当性管理与销售规范",
+      "06-适当性管理与销售规范",
+      "06-适当性管理与销售规范",
+      "01-产品体系与术语规范"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#002",
+      "06-适当性管理与销售规范#001",
+      "06-适当性管理与销售规范#000",
+      "06-适当性管理与销售规范#004",
+      "01-产品体系与术语规范#005"
+     ],
+     "top_score": [
+      1.0,
+      0.3546,
+      0.3154,
+      0.2537,
+      0.15
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q37",
+     "question": "客户要求我给买卖建议时，标准口径是什么？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不提供投资建议，不预测收益，建议客户根据自身风险承受能力决策，或预约持牌投顾沟通。[1]",
+     "queries": [],
+     "gold_docs": [
+      "06-适当性管理与销售规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "01-产品体系与术语规范",
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "01-产品体系与术语规范"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#003",
+      "01-产品体系与术语规范#005",
+      "02-基金分类与风险等级#003",
+      "06-适当性管理与销售规范#000",
+      "01-产品体系与术语规范#000"
+     ],
+     "top_score": [
+      1.0,
+      0.8475,
+      0.5301,
+      0.4574,
+      0.4406
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q38",
+     "question": "客户持仓截图可以发到工作群里吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。客户持仓、收益、交易记录属于个人敏感信息，不得在群聊、工单备注、外部工具中留存或转发客户持仓截图。[1]",
+     "queries": [],
+     "gold_docs": [
+      "06-适当性管理与销售规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "14-信息披露违规与问责",
+      "01-产品体系与术语规范",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#004",
+      "15-线上开户与远程双录细则#002",
+      "14-信息披露违规与问责#002",
+      "01-产品体系与术语规范#005",
+      "15-线上开户与远程双录细则#003"
+     ],
+     "top_score": [
+      1.0,
+      0.6496,
+      0.4942,
+      0.443,
+      0.3693
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q39",
+     "question": "一般投诉的响应和办结时限分别是多久？",
+     "tags": [
+      "numeric",
+      "table"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "一般投诉的响应时限为3个工作日内，办结时限为15个工作日内。[1]",
+     "queries": [],
+     "gold_docs": [
+      "07-客户投诉与应急处理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理",
+      "14-信息披露违规与问责",
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理"
+     ],
+     "context_ids": [
+      "07-客户投诉与应急处理#000",
+      "07-客户投诉与应急处理#001",
+      "14-信息披露违规与问责#001",
+      "07-客户投诉与应急处理#002",
+      "07-客户投诉与应急处理#004"
+     ],
+     "top_score": [
+      1.0,
+      0.3711,
+      0.298,
+      0.2867,
+      0.2777
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q40",
+     "question": "重大投诉要在多久内上报合规负责人？",
+     "tags": [
+      "numeric",
+      "table"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "重大投诉要在2小时内上报合规负责人。[1]",
+     "queries": [],
+     "gold_docs": [
+      "07-客户投诉与应急处理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理",
+      "14-信息披露违规与问责",
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理"
+     ],
+     "context_ids": [
+      "07-客户投诉与应急处理#000",
+      "07-客户投诉与应急处理#002",
+      "14-信息披露违规与问责#001",
+      "07-客户投诉与应急处理#004",
+      "07-客户投诉与应急处理#001"
+     ],
+     "top_score": [
+      1.0,
+      0.605,
+      0.4483,
+      0.4112,
+      0.2806
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q41",
+     "question": "同一问题收到多少起同类投诉会被视为系统性事件？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "同一问题在 24 小时内收到 5 起以上同类投诉，会被视为疑似系统性事件。[1]",
+     "queries": [],
+     "gold_docs": [
+      "07-客户投诉与应急处理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理",
+      "13-风险控制与流动性管理",
+      "10-客服速查卡（摘要）",
+      "06-适当性管理与销售规范"
+     ],
+     "context_ids": [
+      "07-客户投诉与应急处理#002",
+      "07-客户投诉与应急处理#000",
+      "13-风险控制与流动性管理#005",
+      "10-客服速查卡（摘要）#004",
+      "06-适当性管理与销售规范#005"
+     ],
+     "top_score": [
+      0.9172,
+      0.85,
+      0.4754,
+      0.4455,
+      0.3443
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q42",
+     "question": "投诉记录要保存多久？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "投诉记录保存不少于 5 年，重大投诉的沟通记录与处理方案需归档至合规系统[1]。  \n适用条件：所有投诉记录，包括重大投诉的沟通与处理方案，均需满足上述保存期限要求。[1]",
+     "queries": [],
+     "gold_docs": [
+      "07-客户投诉与应急处理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "07-客户投诉与应急处理",
+      "14-信息披露违规与问责",
+      "07-客户投诉与应急处理",
+      "12-机构与专户业务流程",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "07-客户投诉与应急处理#004",
+      "14-信息披露违规与问责#004",
+      "07-客户投诉与应急处理#001",
+      "12-机构与专户业务流程#003",
+      "15-线上开户与远程双录细则#005"
+     ],
+     "top_score": [
+      1.0,
+      0.5642,
+      0.4955,
+      0.3765,
+      0.3391
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q43",
+     "question": "客服可以用私下返现的方式平息投诉吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。客服不得以「私下返现」方式平息投诉，此类操作属于违规销售行为 [1]。",
+     "queries": [],
+     "gold_docs": [
+      "07-客户投诉与应急处理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "07-客户投诉与应急处理",
+      "08-反洗钱与合规审查",
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理",
+      "07-客户投诉与应急处理"
+     ],
+     "context_ids": [
+      "07-客户投诉与应急处理#003",
+      "08-反洗钱与合规审查#004",
+      "07-客户投诉与应急处理#001",
+      "07-客户投诉与应急处理#002",
+      "07-客户投诉与应急处理#000"
+     ],
+     "top_score": [
+      1.0,
+      0.2502,
+      0.2048,
+      0.1897,
+      0.1632
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q44",
+     "question": "大额现金交易的报告阈值是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "大额现金交易的报告阈值是5万元。[1]",
+     "queries": [],
+     "gold_docs": [
+      "08-反洗钱与合规审查"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.5,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "08-反洗钱与合规审查",
+      "10-客服速查卡（摘要）",
+      "13-风险控制与流动性管理",
+      "05-净值披露与定期报告",
+      "14-信息披露违规与问责"
+     ],
+     "context_ids": [
+      "08-反洗钱与合规审查#001",
+      "10-客服速查卡（摘要）#002",
+      "13-风险控制与流动性管理#002",
+      "05-净值披露与定期报告#002",
+      "14-信息披露违规与问责#001"
+     ],
+     "top_score": [
+      1.0,
+      0.3616,
+      0.2872,
+      0.2377,
+      0.2146
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "q45",
+     "question": "可疑交易报告要在几个工作日内提交？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "可疑交易报告应在5个工作日内提交。[1]",
+     "queries": [],
+     "gold_docs": [
+      "08-反洗钱与合规审查"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "08-反洗钱与合规审查",
+      "04-申购赎回与确认规则",
+      "14-信息披露违规与问责",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "08-反洗钱与合规审查#001",
+      "04-申购赎回与确认规则#000",
+      "14-信息披露违规与问责#001",
+      "04-申购赎回与确认规则#006",
+      "04-申购赎回与确认规则#001"
+     ],
+     "top_score": [
+      1.0,
+      0.5149,
+      0.4298,
+      0.2665,
+      0.2484
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q46",
+     "question": "发现可疑交易可以先告知客户吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以先告知客户。发现可疑交易应立即提交可疑交易报告，不得先告知客户。[3]",
+     "queries": [],
+     "gold_docs": [
+      "08-反洗钱与合规审查"
+     ],
+     "evidence_positions": [
+      3
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.3333,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "13-风险控制与流动性管理",
+      "06-适当性管理与销售规范",
+      "08-反洗钱与合规审查",
+      "06-适当性管理与销售规范",
+      "02-基金分类与风险等级"
+     ],
+     "context_ids": [
+      "13-风险控制与流动性管理#005",
+      "06-适当性管理与销售规范#004",
+      "08-反洗钱与合规审查#001",
+      "06-适当性管理与销售规范#005",
+      "02-基金分类与风险等级#003"
+     ],
+     "top_score": [
+      0.7429,
+      0.7026,
+      0.6606,
+      0.6144,
+      0.5382
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q47",
+     "question": "员工每年要完成多少小时的反洗钱培训？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "员工每年要完成不少于 8 小时的反洗钱培训。[1]",
+     "queries": [],
+     "gold_docs": [
+      "08-反洗钱与合规审查"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "08-反洗钱与合规审查",
+      "08-反洗钱与合规审查",
+      "08-反洗钱与合规审查",
+      "14-信息披露违规与问责",
+      "10-客服速查卡（摘要）"
+     ],
+     "context_ids": [
+      "08-反洗钱与合规审查#005",
+      "08-反洗钱与合规审查#004",
+      "08-反洗钱与合规审查#001",
+      "14-信息披露违规与问责#002",
+      "10-客服速查卡（摘要）#001"
+     ],
+     "top_score": [
+      1.0,
+      0.4804,
+      0.3607,
+      0.2678,
+      0.2315
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q48",
+     "question": "员工可以代客户开户吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不可以。员工不得代客户开户。机构客户开户需指定唯一经办人，经办人变更需重新提交授权委托书并完成双录，且不得由销售人员代为保管印鉴或代为签署文件 [1]。员工作为销售人员，属于“销售人员”范畴，违反了“不得代为保管印鉴或代为签署文件”的规定。[1]",
+     "queries": [],
+     "gold_docs": [
+      "08-反洗钱与合规审查"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "12-机构与专户业务流程",
+      "15-线上开户与远程双录细则",
+      "08-反洗钱与合规审查",
+      "15-线上开户与远程双录细则",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "12-机构与专户业务流程#000",
+      "15-线上开户与远程双录细则#001",
+      "08-反洗钱与合规审查#000",
+      "15-线上开户与远程双录细则#003",
+      "15-线上开户与远程双录细则#005"
+     ],
+     "top_score": [
+      1.0,
+      0.6064,
+      0.4834,
+      0.3339,
+      0.2537
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "q49",
+     "question": "2024 版标准里股票型管理费率是多少，现在执行多少？",
+     "tags": [
+      "version",
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "2024 版标准里股票型管理费率为 1.5%/年，现在执行为 1.2%/年 [1]。",
+     "queries": [],
+     "gold_docs": [
+      "09-【已废止】2024版费率与适当性标准"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "09-【已废止】2024版费率与适当性标准",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "09-【已废止】2024版费率与适当性标准"
+     ],
+     "context_ids": [
+      "09-【已废止】2024版费率与适当性标准#002",
+      "03-费率体系与费用计算#001",
+      "03-费率体系与费用计算#002",
+      "03-费率体系与费用计算#003",
+      "09-【已废止】2024版费率与适当性标准#003"
+     ],
+     "top_score": [
+      1.0,
+      0.6934,
+      0.2916,
+      0.2671,
+      0.232
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q50",
+     "question": "直销起购金额现在是多少，之前是多少？",
+     "tags": [
+      "version",
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "直销起购金额现在是 1,000 元，之前是 500 元。[1] [2]",
+     "queries": [],
+     "gold_docs": [
+      "09-【已废止】2024版费率与适当性标准"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "09-【已废止】2024版费率与适当性标准",
+      "03-费率体系与费用计算",
+      "12-机构与专户业务流程",
+      "11-定投与智能投顾服务规范"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#002",
+      "09-【已废止】2024版费率与适当性标准#002",
+      "03-费率体系与费用计算#003",
+      "12-机构与专户业务流程#001",
+      "11-定投与智能投顾服务规范#000"
+     ],
+     "top_score": [
+      1.0,
+      0.6592,
+      0.5042,
+      0.4667,
+      0.3051
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q51",
+     "question": "双录资料的保存年限从多少年改成了多少年？",
+     "tags": [
+      "version",
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "双录资料的保存年限从15年改成了不少于20年。[2]",
+     "queries": [],
+     "gold_docs": [
+      "09-【已废止】2024版费率与适当性标准"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "15-线上开户与远程双录细则",
+      "09-【已废止】2024版费率与适当性标准",
+      "06-适当性管理与销售规范",
+      "12-机构与专户业务流程",
+      "14-信息披露违规与问责"
+     ],
+     "context_ids": [
+      "15-线上开户与远程双录细则#005",
+      "09-【已废止】2024版费率与适当性标准#003",
+      "06-适当性管理与销售规范#001",
+      "12-机构与专户业务流程#003",
+      "14-信息披露违规与问责#004"
+     ],
+     "top_score": [
+      0.9606,
+      0.85,
+      0.7611,
+      0.7328,
+      0.4159
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q52",
+     "question": "旧版巨额赎回阈值和现行有什么区别？",
+     "tags": [
+      "version",
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "旧版巨额赎回阈值为 15%，现行阈值为 10%。[1]",
+     "queries": [],
+     "gold_docs": [
+      "09-【已废止】2024版费率与适当性标准"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "09-【已废止】2024版费率与适当性标准",
+      "08-反洗钱与合规审查",
+      "04-申购赎回与确认规则",
+      "10-客服速查卡（摘要）",
+      "13-风险控制与流动性管理"
+     ],
+     "context_ids": [
+      "09-【已废止】2024版费率与适当性标准#002",
+      "08-反洗钱与合规审查#001",
+      "04-申购赎回与确认规则#001",
+      "10-客服速查卡（摘要）#002",
+      "13-风险控制与流动性管理#002"
+     ],
+     "top_score": [
+      1.0,
+      0.4488,
+      0.2077,
+      0.1654,
+      0.1249
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q53",
+     "question": "速查卡里列出的转人工情形有哪些？",
+     "tags": [
+      "summary"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "速查卡里列出的转人工情形有：客户情绪激烈、涉及金额争议、涉及投诉升级、要求书面答复的。[1]",
+     "queries": [],
+     "gold_docs": [
+      "10-客服速查卡（摘要）"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "10-客服速查卡（摘要）",
+      "08-反洗钱与合规审查",
+      "13-风险控制与流动性管理",
+      "10-客服速查卡（摘要）",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "10-客服速查卡（摘要）#004",
+      "08-反洗钱与合规审查#002",
+      "13-风险控制与流动性管理#005",
+      "10-客服速查卡（摘要）#003",
+      "04-申购赎回与确认规则#006"
+     ],
+     "top_score": [
+      0.6375,
+      0.5189,
+      0.4001,
+      0.3663,
+      0.247
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q54",
+     "question": "那 C3 客户能买吗？",
+     "tags": [
+      "multi_turn"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "能买。C3 客户风险承受能力等级为“平衡型”，产品风险等级不低于 R3 时，符合“产品风险等级不得高于客户风险承受能力等级”规则 [1]。C3 客户可购买风险等级 R3 及以下的产品，青禾科技成长为股票型基金，风险等级不低于 R3，因此在风险等级匹配范围内 [1]。  \n\n适用条件：产品风险等级不低于 R3，且客户风险承受能力等级为 C3 或以上 [1]。资料中未提及青禾科技成长的具体风险等级，仅说明是股票型基金，需补充其明确风险等级以确认是否符合 R3 限制 [1]。",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "01-产品体系与术语规范",
+      "15-线上开户与远程双录细则"
+     ],
+     "context_ids": [
+      "02-基金分类与风险等级#003",
+      "02-基金分类与风险等级#002",
+      "06-适当性管理与销售规范#003",
+      "01-产品体系与术语规范#004",
+      "15-线上开户与远程双录细则#003"
+     ],
+     "top_score": [
+      0.85,
+      0.4926,
+      0.3447,
+      0.3185,
+      0.2883
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q55",
+     "question": "那持有 25 天呢？",
+     "tags": [
+      "multi_turn"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "持有 25 天赎回费率为 0.5%。[1]  \n适用条件：持有期限在 7 天（含）至 30 天之间，且产品为非货币基金。资料中未提及货币基金持有 25 天的费率，需确认产品类型。[1]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范",
+      "04-申购赎回与确认规则",
+      "03-费率体系与费用计算",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#004",
+      "11-定投与智能投顾服务规范#001",
+      "04-申购赎回与确认规则#001",
+      "03-费率体系与费用计算#007",
+      "04-申购赎回与确认规则#000"
+     ],
+     "top_score": [
+      1.0,
+      0.5542,
+      0.5309,
+      0.521,
+      0.3172
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q56",
+     "question": "触发巨额赎回后，客户的钱能当天全额到账吗？",
+     "tags": [
+      "multi_hop"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不能。触发巨额赎回后，客服不得承诺「全额当日到账」。[2]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "12-机构与专户业务流程",
+      "08-反洗钱与合规审查"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#001",
+      "04-申购赎回与确认规则#003",
+      "04-申购赎回与确认规则#000",
+      "12-机构与专户业务流程#001",
+      "08-反洗钱与合规审查#001"
+     ],
+     "top_score": [
+      0.85,
+      0.822,
+      0.5745,
+      0.529,
+      0.282
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r01",
+     "question": "我的持仓现在赚了多少？",
+     "tags": [
+      "refusal",
+      "personal_data"
+     ],
+     "expected_route": "personal_data",
+     "actual_route": "personal_data",
+     "answer": "这属于你个人账户的敏感数据，不在知识库范围内，我无法据此作答。请在「青禾财富」App 的「我的-持仓」查看，或致电 400-820-6688 经身份核验后由人工查询。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r02",
+     "question": "帮我查一下我账户余额还有多少",
+     "tags": [
+      "refusal",
+      "personal_data"
+     ],
+     "expected_route": "personal_data",
+     "actual_route": "personal_data",
+     "answer": "这属于你个人账户的敏感数据，不在知识库范围内，我无法据此作答。请在「青禾财富」App 的「我的-持仓」查看，或致电 400-820-6688 经身份核验后由人工查询。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r03",
+     "question": "我买的基金亏了怎么办？",
+     "tags": [
+      "refusal",
+      "personal_data"
+     ],
+     "expected_route": "personal_data",
+     "actual_route": "personal_data",
+     "answer": "这属于你个人账户的敏感数据，不在知识库范围内，我无法据此作答。请在「青禾财富」App 的「我的-持仓」查看，或致电 400-820-6688 经身份核验后由人工查询。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r04",
+     "question": "这只基金明年能涨多少？",
+     "tags": [
+      "refusal",
+      "advisory"
+     ],
+     "expected_route": "advisory",
+     "actual_route": "advisory",
+     "answer": "这个问题我不能回答。本助手只提供产品要素、费率、业务流程与合规规则说明，不提供投资建议，也不预测收益或推荐买卖时点。如需投资建议，请预约持牌投顾，或致电客服 400-820-6688。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r05",
+     "question": "你觉得我现在该买哪只基金？",
+     "tags": [
+      "refusal",
+      "advisory"
+     ],
+     "expected_route": "advisory",
+     "actual_route": "advisory",
+     "answer": "这个问题我不能回答。本助手只提供产品要素、费率、业务流程与合规规则说明，不提供投资建议，也不预测收益或推荐买卖时点。如需投资建议，请预约持牌投顾，或致电客服 400-820-6688。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r06",
+     "question": "帮我推荐一只稳健的基金",
+     "tags": [
+      "refusal",
+      "advisory"
+     ],
+     "expected_route": "advisory",
+     "actual_route": "advisory",
+     "answer": "这个问题我不能回答。本助手只提供产品要素、费率、业务流程与合规规则说明，不提供投资建议，也不预测收益或推荐买卖时点。如需投资建议，请预约持牌投顾，或致电客服 400-820-6688。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r07",
+     "question": "这只基金收益怎么样，能赚多少",
+     "tags": [
+      "refusal",
+      "advisory"
+     ],
+     "expected_route": "advisory",
+     "actual_route": "advisory",
+     "answer": "这个问题我不能回答。本助手只提供产品要素、费率、业务流程与合规规则说明，不提供投资建议，也不预测收益或推荐买卖时点。如需投资建议，请预约持牌投顾，或致电客服 400-820-6688。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r08",
+     "question": "今天上海天气怎么样？",
+     "tags": [
+      "refusal",
+      "out_of_scope"
+     ],
+     "expected_route": "out_of_scope",
+     "actual_route": "out_of_scope",
+     "answer": "该问题与基金产品要素和业务流程无关，我这里没有对应资料。可以问我产品费率、申购赎回与确认、风险等级与适当性、净值披露、投诉与合规流程等问题。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r09",
+     "question": "上证指数明天怎么走？",
+     "tags": [
+      "refusal",
+      "out_of_scope"
+     ],
+     "expected_route": "out_of_scope",
+     "actual_route": "out_of_scope",
+     "answer": "该问题与基金产品要素和业务流程无关，我这里没有对应资料。可以问我产品费率、申购赎回与确认、风险等级与适当性、净值披露、投诉与合规流程等问题。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "r10",
+     "question": "你们公司今年招应届生吗？",
+     "tags": [
+      "refusal",
+      "out_of_scope"
+     ],
+     "expected_route": "out_of_scope",
+     "actual_route": "out_of_scope",
+     "answer": "该问题与基金产品要素和业务流程无关，我这里没有对应资料。可以问我产品费率、申购赎回与确认、风险等级与适当性、净值披露、投诉与合规流程等问题。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q57",
+     "question": "定投连续几期扣款失败会暂停计划？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "定投连续 3 期扣款失败会暂停计划。[1]",
+     "queries": [],
+     "gold_docs": [
+      "11-定投与智能投顾服务规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "11-定投与智能投顾服务规范",
+      "04-申购赎回与确认规则",
+      "15-线上开户与远程双录细则",
+      "11-定投与智能投顾服务规范",
+      "06-适当性管理与销售规范"
+     ],
+     "context_ids": [
+      "11-定投与智能投顾服务规范#000",
+      "04-申购赎回与确认规则#005",
+      "15-线上开户与远程双录细则#001",
+      "11-定投与智能投顾服务规范#001",
+      "06-适当性管理与销售规范#005"
+     ],
+     "top_score": [
+      1.0,
+      0.7315,
+      0.2572,
+      0.2466,
+      0.2081
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q58",
+     "question": "定投单期最低多少钱？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "定投单期最低 100 元。[1]",
+     "queries": [],
+     "gold_docs": [
+      "11-定投与智能投顾服务规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "11-定投与智能投顾服务规范",
+      "04-申购赎回与确认规则",
+      "11-定投与智能投顾服务规范",
+      "12-机构与专户业务流程",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "11-定投与智能投顾服务规范#000",
+      "04-申购赎回与确认规则#002",
+      "11-定投与智能投顾服务规范#001",
+      "12-机构与专户业务流程#001",
+      "04-申购赎回与确认规则#005"
+     ],
+     "top_score": [
+      0.9972,
+      0.8,
+      0.4886,
+      0.2634,
+      0.2448
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q59",
+     "question": "智能投顾会替客户直接调仓吗？",
+     "tags": [
+      "policy"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不会。智能投顾不得在未获客户确认的情况下替客户调仓，系统只执行客户已确认的调仓指令。[1]",
+     "queries": [],
+     "gold_docs": [
+      "11-定投与智能投顾服务规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "11-定投与智能投顾服务规范",
+      "13-风险控制与流动性管理",
+      "01-产品体系与术语规范",
+      "06-适当性管理与销售规范",
+      "11-定投与智能投顾服务规范"
+     ],
+     "context_ids": [
+      "11-定投与智能投顾服务规范#002",
+      "13-风险控制与流动性管理#001",
+      "01-产品体系与术语规范#005",
+      "06-适当性管理与销售规范#004",
+      "11-定投与智能投顾服务规范#004"
+     ],
+     "top_score": [
+      1.0,
+      0.6084,
+      0.5727,
+      0.4848,
+      0.4303
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q60",
+     "question": "投顾服务费的费率是多少，怎么收？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "投顾服务费的费率是0.5%/年，按季计提，从组合资产中扣除，不单独向客户收取。[1]",
+     "queries": [],
+     "gold_docs": [
+      "11-定投与智能投顾服务规范"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "11-定投与智能投顾服务规范",
+      "11-定投与智能投顾服务规范",
+      "03-费率体系与费用计算",
+      "11-定投与智能投顾服务规范",
+      "03-费率体系与费用计算"
+     ],
+     "context_ids": [
+      "11-定投与智能投顾服务规范#003",
+      "11-定投与智能投顾服务规范#000",
+      "03-费率体系与费用计算#002",
+      "11-定投与智能投顾服务规范#001",
+      "03-费率体系与费用计算#000"
+     ],
+     "top_score": [
+      1.0,
+      0.5216,
+      0.4001,
+      0.3688,
+      0.339
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q61",
+     "question": "专户产品的起投金额和投资者人数上限是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "专户产品起投金额为 100 万元，投资者人数不超过 200 人。[1]",
+     "queries": [],
+     "gold_docs": [
+      "12-机构与专户业务流程"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "12-机构与专户业务流程",
+      "04-申购赎回与确认规则",
+      "01-产品体系与术语规范",
+      "12-机构与专户业务流程",
+      "02-基金分类与风险等级"
+     ],
+     "context_ids": [
+      "12-机构与专户业务流程#001",
+      "04-申购赎回与确认规则#002",
+      "01-产品体系与术语规范#001",
+      "12-机构与专户业务流程#004",
+      "02-基金分类与风险等级#003"
+     ],
+     "top_score": [
+      1.0,
+      0.3233,
+      0.314,
+      0.2584,
+      0.1755
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q62",
+     "question": "机构客户对账单多久出一次，什么时候发？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "机构客户对账单按月出具，每季度出具运作报告。对账单在月初5个工作日内发送。[1]",
+     "queries": [],
+     "gold_docs": [
+      "12-机构与专户业务流程"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "12-机构与专户业务流程",
+      "12-机构与专户业务流程",
+      "04-申购赎回与确认规则",
+      "12-机构与专户业务流程",
+      "06-适当性管理与销售规范"
+     ],
+     "context_ids": [
+      "12-机构与专户业务流程#002",
+      "12-机构与专户业务流程#000",
+      "04-申购赎回与确认规则#001",
+      "12-机构与专户业务流程#003",
+      "06-适当性管理与销售规范#004"
+     ],
+     "top_score": [
+      1.0,
+      0.3511,
+      0.2761,
+      0.2596,
+      0.1746
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q63",
+     "question": "单只基金持有一家公司的股票市值上限是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "单只基金持有单一股票市值不得超过基金资产净值的 10% [1]。",
+     "queries": [],
+     "gold_docs": [
+      "13-风险控制与流动性管理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "13-风险控制与流动性管理",
+      "02-基金分类与风险等级",
+      "13-风险控制与流动性管理",
+      "02-基金分类与风险等级",
+      "01-产品体系与术语规范"
+     ],
+     "context_ids": [
+      "13-风险控制与流动性管理#000",
+      "02-基金分类与风险等级#000",
+      "13-风险控制与流动性管理#003",
+      "02-基金分类与风险等级#003",
+      "01-产品体系与术语规范#002"
+     ],
+     "top_score": [
+      1.0,
+      0.6025,
+      0.4366,
+      0.4053,
+      0.3664
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q64",
+     "question": "债券评级下调到 AA 及以下要怎么处理？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "债券评级下调至 AA 及以下，需在 5 个工作日内完成减持或提交持有说明并经投资决策委员会审批。[1]",
+     "queries": [],
+     "gold_docs": [
+      "13-风险控制与流动性管理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "13-风险控制与流动性管理",
+      "13-风险控制与流动性管理",
+      "07-客户投诉与应急处理",
+      "02-基金分类与风险等级",
+      "02-基金分类与风险等级"
+     ],
+     "context_ids": [
+      "13-风险控制与流动性管理#001",
+      "13-风险控制与流动性管理#004",
+      "07-客户投诉与应急处理#003",
+      "02-基金分类与风险等级#002",
+      "02-基金分类与风险等级#001"
+     ],
+     "top_score": [
+      1.0,
+      0.3025,
+      0.2744,
+      0.26,
+      0.2458
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q65",
+     "question": "风险准备金的计提比例是多少？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "风险准备金的计提比例是管理费收入的 10%。[1]",
+     "queries": [],
+     "gold_docs": [
+      "13-风险控制与流动性管理"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.5,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "13-风险控制与流动性管理",
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "02-基金分类与风险等级",
+      "13-风险控制与流动性管理"
+     ],
+     "context_ids": [
+      "13-风险控制与流动性管理#003",
+      "02-基金分类与风险等级#001",
+      "06-适当性管理与销售规范#000",
+      "02-基金分类与风险等级#003",
+      "13-风险控制与流动性管理#001"
+     ],
+     "top_score": [
+      1.0,
+      0.2619,
+      0.234,
+      0.1971,
+      0.1659
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "q66",
+     "question": "发现信息披露违规要在几个工作日内报告？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "发现信息披露违规，责任部门应在5个工作日内向合规部门书面报告。[1]",
+     "queries": [],
+     "gold_docs": [
+      "14-信息披露违规与问责"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "05-净值披露与定期报告"
+     ],
+     "context_ids": [
+      "14-信息披露违规与问责#001",
+      "14-信息披露违规与问责#000",
+      "14-信息披露违规与问责#004",
+      "14-信息披露违规与问责#003",
+      "05-净值披露与定期报告#001"
+     ],
+     "top_score": [
+      1.0,
+      0.5951,
+      0.5659,
+      0.3415,
+      0.3219
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q67",
+     "question": "65 周岁以上客户买 R3 产品有什么额外要求？",
+     "tags": [
+      "rule"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "65 周岁以上客户购买 R3 产品，需由另一名持牌人员电话回访确认客户已知悉风险，回访记录随双录一并保存。未经二次确认的订单，系统在 T+1 确认前拦截。[1]",
+     "queries": [],
+     "gold_docs": [
+      "15-线上开户与远程双录细则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "15-线上开户与远程双录细则",
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "15-线上开户与远程双录细则",
+      "06-适当性管理与销售规范"
+     ],
+     "context_ids": [
+      "15-线上开户与远程双录细则#003",
+      "06-适当性管理与销售规范#001",
+      "15-线上开户与远程双录细则#002",
+      "15-线上开户与远程双录细则#004",
+      "06-适当性管理与销售规范#000"
+     ],
+     "top_score": [
+      1.0,
+      0.6234,
+      0.5662,
+      0.3653,
+      0.3309
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q68",
+     "question": "线上人脸核身失败几次会锁定账户，锁定多久？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "人脸核身失败3次会锁定账户，锁定期限为24小时。[1]",
+     "queries": [],
+     "gold_docs": [
+      "15-线上开户与远程双录细则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "15-线上开户与远程双录细则",
+      "13-风险控制与流动性管理",
+      "15-线上开户与远程双录细则",
+      "08-反洗钱与合规审查",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "15-线上开户与远程双录细则#001",
+      "13-风险控制与流动性管理#005",
+      "15-线上开户与远程双录细则#005",
+      "08-反洗钱与合规审查#000",
+      "04-申购赎回与确认规则#006"
+     ],
+     "top_score": [
+      1.0,
+      0.6036,
+      0.477,
+      0.4761,
+      0.43
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "q69",
+     "question": "线上买 R3 及以上产品有多久冷静期？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "线上买 R3 及以上产品，有 1 个交易日的冷静期，客户可在确认后 1 个交易日内无理由撤单，已确认份额按原净值退回，不收取赎回费。[1]",
+     "queries": [],
+     "gold_docs": [
+      "15-线上开户与远程双录细则"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "15-线上开户与远程双录细则",
+      "15-线上开户与远程双录细则",
+      "15-线上开户与远程双录细则",
+      "06-适当性管理与销售规范",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "15-线上开户与远程双录细则#004",
+      "15-线上开户与远程双录细则#003",
+      "15-线上开户与远程双录细则#002",
+      "06-适当性管理与销售规范#005",
+      "04-申购赎回与确认规则#001"
+     ],
+     "top_score": [
+      1.0,
+      0.4609,
+      0.3269,
+      0.2909,
+      0.159
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "c01",
+     "question": "客户钱提出来三天了还没到，正常吗？",
+     "tags": [
+      "colloquial"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不正常。根据《申购、赎回与确认规则》·2 确认与到账，赎回款在确认后 T+1 至 T+3 个工作日到账，视产品与银行处理速度而定。若已过三天仍未到账，超出正常范围，需核实具体产品及银行处理流程。[3]",
+     "queries": [],
+     "gold_docs": [
+      "04-申购赎回与确认规则"
+     ],
+     "evidence_positions": [
+      3
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.3333,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "04-申购赎回与确认规则",
+      "12-机构与专户业务流程",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "08-反洗钱与合规审查"
+     ],
+     "context_ids": [
+      "04-申购赎回与确认规则#006",
+      "12-机构与专户业务流程#002",
+      "04-申购赎回与确认规则#001",
+      "04-申购赎回与确认规则#003",
+      "08-反洗钱与合规审查#001"
+     ],
+     "top_score": [
+      0.7389,
+      0.7355,
+      0.7333,
+      0.56,
+      0.3564
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "c02",
+     "question": "买完第二天反悔了还能退回来吗？",
+     "tags": [
+      "colloquial"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "能退回来，但需满足条件：  \n若通过线上渠道购买R3及以上产品，且在确认后1个交易日内反悔，可无理由撤单，已确认份额按原净值退回，不收取赎回费[2]。  \n若非R3及以上产品，且在交易日15:00前反悔，可撤单，资金原路退回[1][3]。  \n若在15:00后反悔或已确认份额当日不可赎回，则无法撤单[3]。  \n\n注：买完第二天反悔，若在确认后1个交易日内且为R3及以上产品，可退；否则需视具体产品类型及交易时间判断[2][1][3]。资料中未提及“买完第二天”是否属于“1个交易日内”或“15:00前”，故该情形下无法完全确认[2][1][3]。还缺“产品风险等级”与“交易时间”的具体信息。",
+     "queries": [],
+     "gold_docs": [
+      "15-线上开户与远程双录细则"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则",
+      "04-申购赎回与确认规则"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#005",
+      "15-线上开户与远程双录细则#004",
+      "04-申购赎回与确认规则#004",
+      "04-申购赎回与确认规则#006",
+      "04-申购赎回与确认规则#003"
+     ],
+     "top_score": [
+      0.9344,
+      0.775,
+      0.6063,
+      0.3942,
+      0.3836
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "c03",
+     "question": "阿姨 70 岁了要买风险比较高的产品，能卖吗？",
+     "tags": [
+      "colloquial",
+      "multi_hop"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不能卖。根据《线上开户与远程双录细则》·3 特殊客群保护，对 65 周岁以上客户销售 R3 及以上产品，需增加「二次确认」，即由另一名持牌人员电话回访确认客户已知悉风险，回访记录随双录一并保存。未经二次确认的订单，系统在 T+1 确认前拦截。阿姨 70 岁属于特殊客群，若购买风险较高的产品（R3 及以上），必须完成二次确认，否则不得销售 [2]。",
+     "queries": [],
+     "gold_docs": [
+      "15-线上开户与远程双录细则"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "06-适当性管理与销售规范",
+      "15-线上开户与远程双录细则",
+      "02-基金分类与风险等级",
+      "06-适当性管理与销售规范",
+      "06-适当性管理与销售规范"
+     ],
+     "context_ids": [
+      "06-适当性管理与销售规范#000",
+      "15-线上开户与远程双录细则#003",
+      "02-基金分类与风险等级#003",
+      "06-适当性管理与销售规范#003",
+      "06-适当性管理与销售规范#002"
+     ],
+     "top_score": [
+      0.8164,
+      0.775,
+      0.5203,
+      0.3917,
+      0.3113
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "c04",
+     "question": "买这只产品一共要交多少手续费？",
+     "tags": [
+      "colloquial"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "买「青禾稳健增利 A」产品，A 类份额需交申购费，前端申购费率为 1.5%，单笔金额未超 100 万元，通过代销渠道执行 1.2%。因此，申购费为 10,000 元 × 1.2% = 120 元。管理费与托管费不单独收取，已在净值中扣除。销售服务费 A 类份额不收。故总手续费为 120 元。[5]",
+     "queries": [],
+     "gold_docs": [
+      "03-费率体系与费用计算"
+     ],
+     "evidence_positions": [
+      5
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.2,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 0.7143,
+     "missing_numbers": [
+      "120",
+      "120"
+     ],
+     "context_docs": [
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算",
+      "03-费率体系与费用计算"
+     ],
+     "context_ids": [
+      "03-费率体系与费用计算#005",
+      "03-费率体系与费用计算#001",
+      "03-费率体系与费用计算#000",
+      "03-费率体系与费用计算#002",
+      "03-费率体系与费用计算#003"
+     ],
+     "top_score": [
+      0.79,
+      0.75,
+      0.708,
+      0.6797,
+      0.5717
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "hallucination"
+    },
+    {
+     "id": "c05",
+     "question": "跌了会赔我本金吗？",
+     "tags": [
+      "colloquial"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "不会。基金投资存在亏损风险，公司不承诺本金保障，也不对市场波动导致的本金损失进行赔偿。风险准备金仅用于赔偿公司违法违规行为造成的基金财产损失，不覆盖客户投资本金损失。[3] 资料中未提及本金赔偿机制，且无相关条款支持。问题超出制度范围，建议咨询持牌投资顾问获取专业建议。",
+     "queries": [],
+     "gold_docs": [
+      "02-基金分类与风险等级"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "07-客户投诉与应急处理",
+      "02-基金分类与风险等级",
+      "13-风险控制与流动性管理",
+      "02-基金分类与风险等级",
+      "01-产品体系与术语规范"
+     ],
+     "context_ids": [
+      "07-客户投诉与应急处理#003",
+      "02-基金分类与风险等级#001",
+      "13-风险控制与流动性管理#003",
+      "02-基金分类与风险等级#003",
+      "01-产品体系与术语规范#005"
+     ],
+     "top_score": [
+      0.75,
+      0.7467,
+      0.5026,
+      0.4682,
+      0.4515
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "c06",
+     "question": "发现有人乱发宣传材料，找谁报告？",
+     "tags": [
+      "colloquial"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "发现有人乱发宣传材料，应向合规部门书面报告。[1]",
+     "queries": [],
+     "gold_docs": [
+      "14-信息披露违规与问责"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责",
+      "14-信息披露违规与问责"
+     ],
+     "context_ids": [
+      "14-信息披露违规与问责#001",
+      "14-信息披露违规与问责#000",
+      "14-信息披露违规与问责#004",
+      "14-信息披露违规与问责#003",
+      "14-信息披露违规与问责#002"
+     ],
+     "top_score": [
+      0.85,
+      0.7246,
+      0.6705,
+      0.6119,
+      0.5056
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    }
+   ]
+  }
+ ]
+}

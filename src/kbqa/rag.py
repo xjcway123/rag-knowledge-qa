@@ -44,7 +44,10 @@ class RagPipeline:
         self.embedder = embedder or build_embedder(self.settings)
         self.llm = llm if llm is not None else LLMClient(self.settings)
         self.reranker = reranker if reranker is not None else build_reranker(self.settings, self.llm)
-        self.rewriter = QueryRewriter(self.llm, num=self.settings.rewrite_num)
+        # 改写后端可切换：小语料上 LLM 自由改写反而稀释 BM25 词面信号，
+        # 用 rule 只做「补词 + 指代消解」，llm 才让模型自由扩写。
+        rewrite_llm = None if self.settings.rewrite_backend == "rule" else self.llm
+        self.rewriter = QueryRewriter(rewrite_llm, num=self.settings.rewrite_num)
         self.chunks: list[Chunk] = []
         self.store: VectorStore | None = None
         self.bm25: BM25Index | None = None

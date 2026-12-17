@@ -88,13 +88,18 @@ def keyword_coverage(text: str, keywords: list[str]) -> float:
     return hit / len(keywords)
 
 
-def grounding_score(text: str, contexts) -> tuple[float, list[str]]:
-    """回答里的数字/编号必须在上下文出现过，否则视为疑似编造。"""
+def grounding_score(text: str, contexts, question: str = "") -> tuple[float, list[str]]:
+    """回答里的数字/编号必须在上下文出现过，否则视为疑似编造。
+
+    例外：问题本身带的数字（"持有 20 天后"里的 20）复述出来不算幻觉，
+    否则会把「正确复述提问条件」误判成编造。
+    """
     ctx = norm(" ".join(item.chunk.text for item in contexts))
+    asked = norm(question)
     tokens = [t for t in NUM_RE.findall(text or "") if len(t) >= 2]
     if not tokens:
         return 1.0, []
-    missing = [t for t in tokens if norm(t) not in ctx]
+    missing = [t for t in tokens if norm(t) not in ctx and norm(t) not in asked]
     return (len(tokens) - len(missing)) / len(tokens), missing
 
 
@@ -168,7 +173,7 @@ def run_variant(pipeline: RagPipeline, items: list[dict], cfg: RunConfig, name: 
                 mrr = max(mrr, 1.0 / p)
         ctx_docs = [c.chunk.doc_id for c in ans.contexts]
         cov = keyword_coverage(ans.text, item["required_keywords"])
-        ground, missing = grounding_score(ans.text, ans.contexts)
+        ground, missing = grounding_score(ans.text, ans.contexts, item["question"])
         rec = {
             "id": item["id"],
             "question": item["question"],
@@ -214,7 +219,7 @@ def run_variant(pipeline: RagPipeline, items: list[dict], cfg: RunConfig, name: 
         "keyword_coverage": round(sum(r["keyword_coverage"] for r in kb) / kb_n, 4),
         "grounding": round(sum(r["grounding"] for r in kb) / kb_n, 4),
         "route_accuracy": round(sum(r["route_ok"] for r in records) / total, 4),
-        "refusal_recall": round(sum(r["route_ok"] for r in refusals) / ref_n, 4),
+        "refusal_recall": round(sum(r["route_ok"] for r in refusals) / ref_n, 4) if refusals else None,
         "false_refusal_rate": round(sum(r["false_refusal"] for r in kb) / kb_n, 4),
         "pass_rate": round(sum(r["pass"] for r in records) / total, 4),
         "kb_pass_rate": round(sum(r["pass"] for r in kb) / kb_n, 4),
@@ -223,6 +228,10 @@ def run_variant(pipeline: RagPipeline, items: list[dict], cfg: RunConfig, name: 
         "config": asdict(cfg),
     }
     return {"summary": summary, "records": records}
+
+
+def _fmt_ref(value) -> str:
+    return "—" if value is None else f"{value:.3f}"
 
 
 def to_markdown(results: list[dict], meta: dict) -> str:
@@ -240,10 +249,11 @@ def to_markdown(results: list[dict], meta: dict) -> str:
     lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for res in results:
         s = res["summary"]
+        ref = "—" if s["refusal_recall"] is None else f"{s['refusal_recall']:.3f}"
         lines.append(
             f"| {s['variant']} | {s['hit_rate']:.3f} | {s['evidence_recall']:.3f} | {s['mrr']:.3f} | "
             f"{s['keyword_coverage']:.3f} | {s['grounding']:.3f} | {s['kb_pass_rate']:.3f} | "
-            f"{s['route_accuracy']:.3f} | {s['refusal_recall']:.3f} | {s['false_refusal_rate']:.3f} | "
+            f"{s['route_accuracy']:.3f} | {ref} | {s['false_refusal_rate']:.3f} | "
             f"{s['latency_ms']:.0f} ms |"
         )
     lines.append("")
@@ -271,7 +281,8 @@ def to_markdown(results: list[dict], meta: dict) -> str:
         lines.append(
             f"- {s['variant']}：hit@5 {base['hit_rate']:.3f} → {s['hit_rate']:.3f}"
             f"（{s['hit_rate'] - base['hit_rate']:+.3f}），知识库通过率 {base['kb_pass_rate']:.3f} → {s['kb_pass_rate']:.3f}"
-            f"（{s['kb_pass_rate'] - base['kb_pass_rate']:+.3f}），拒答召回 {base['refusal_recall']:.3f} → {s['refusal_recall']:.3f}"
+            f"（{s['kb_pass_rate'] - base['kb_pass_rate']:+.3f}），拒答召回 {_fmt_ref(base['refusal_recall'])}"
+            f" → {_fmt_ref(s['refusal_recall'])}"
         )
     return "\n".join(lines)
 
@@ -311,10 +322,11 @@ def main() -> None:
         res = run_variant(pipeline, items, VARIANTS[name], name)
         results.append(res)
         s = res["summary"]
+        ref = "—" if s["refusal_recall"] is None else f"{s['refusal_recall']:.3f}"
         print(
             f"[{name:14s}] hit@5={s['hit_rate']:.3f} recall={s['evidence_recall']:.3f} "
             f"mrr={s['mrr']:.3f} kb_pass={s['kb_pass_rate']:.3f} route={s['route_accuracy']:.3f} "
-            f"refusal={s['refusal_recall']:.3f} false_refusal={s['false_refusal_rate']:.3f} "
+            f"refusal={ref} false_refusal={s['false_refusal_rate']:.3f} "
             f"({s['latency_ms']:.0f}ms/q)"
         )
 

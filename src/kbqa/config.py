@@ -87,6 +87,7 @@ class Settings:
 
     # 查询改写
     rewrite_enabled: bool = True
+    rewrite_backend: str = "auto"  # auto | rule | llm：rule 只做补词与被指代消解
     rewrite_num: int = 3
 
     # 意图路由（投资建议 / 个人数据 / 域外问题在检索前拦截）
@@ -119,6 +120,7 @@ class Settings:
             llm_temperature=_env_float("KBQA_LLM_TEMPERATURE", 0.1),
             llm_max_tokens=_env_int("KBQA_LLM_MAX_TOKENS", 1024),
             rewrite_enabled=_env("KBQA_REWRITE", "1") not in {"0", "false", "False"},
+            rewrite_backend=_env("KBQA_REWRITE_BACKEND", "auto"),
             rewrite_num=_env_int("KBQA_REWRITE_NUM", 3),
             router_enabled=_env("KBQA_ROUTER", "1") not in {"0", "false", "False"},
         )
