@@ -17,7 +17,7 @@ from kbqa.config import RunConfig, Settings  # noqa: E402
 from kbqa.ingest.loader import save_upload  # noqa: E402
 from kbqa.rag import RagPipeline  # noqa: E402
 
-st.set_page_config(page_title="企业制度知识库问答", page_icon="📘", layout="wide")
+st.set_page_config(page_title="基金产品与合规知识库问答", page_icon="📘", layout="wide")
 
 
 @st.cache_resource(show_spinner="加载向量模型与索引…")
@@ -71,7 +71,7 @@ def render_debug(answer) -> None:
 
 def main() -> None:
     settings = Settings.from_env()
-    st.title("📘 企业制度知识库问答")
+    st.title("📘 基金产品要素与合规知识库问答")
     st.caption(
         "混合检索（向量 + BM25）+ cross-encoder 重排 + 引用溯源；"
         f"当前向量模型 {settings.embedding_model}，生成模型 {settings.llm_model}"
@@ -112,7 +112,7 @@ def main() -> None:
             if turn["role"] == "assistant" and turn.get("answer"):
                 render_sources(turn["answer"])
 
-    question = st.chat_input("问点什么，例如：单次报销 800 元需要谁审批？")
+    question = st.chat_input("问点什么，例如：A 类份额的申购费率是多少？")
     if question:
         st.session_state.history.append({"role": "user", "content": question})
         with st.chat_message("user"):
@@ -126,6 +126,8 @@ def main() -> None:
             with st.spinner("检索与生成中…"):
                 answer = pipeline.answer(question, history=history, cfg=cfg, debug=True)
             st.markdown(answer.text)
+            if getattr(answer, "warnings", None):
+                st.warning("引用回查未通过，数字与所引片段不一致，建议人工复核：\n" + "\n".join(f"- {w}" for w in answer.warnings))
             if answer.mode == "extractive":
                 st.caption("当前为抽取式兜底模式：配置 KBQA_LLM_API_KEY 后走大模型生成。")
             render_sources(answer)
